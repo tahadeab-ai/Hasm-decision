@@ -392,7 +392,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--pack-dir", required=True)
     p_bench.add_argument("--input", default="data/hasm_eval_ar_v01.jsonl")
     p_bench.add_argument("--output-dir", required=True)
-    p_bench.add_argument("--onnx-file", default="model_int8.onnx")
+    p_bench.add_argument("--onnx-file", default=None)
     p_bench.set_defaults(func=_cmd_bench)
 
     p_studio = subparsers.add_parser(

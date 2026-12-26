@@ -47,11 +47,65 @@ def cast_feed_for_session(session: Any, feed: dict[str, np.ndarray]) -> dict[str
     return out
 
 
+class _FastJsonTokenizer:
+    """Lightweight offline wrapper around Hugging Face `tokenizers.Tokenizer`."""
+
+    def __init__(self, tok_path: Path, cfg_path: Path | None = None) -> None:
+        from tokenizers import Tokenizer
+
+        self._tok = Tokenizer.from_file(str(tok_path))
+        cfg: dict[str, Any] = {}
+        if cfg_path is not None and cfg_path.exists():
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        self.mask_token = str(cfg.get("mask_token") or "[MASK]")
+        self.cls_token = str(cfg.get("cls_token") or "[CLS]")
+        self.sep_token = str(cfg.get("sep_token") or "[SEP]")
+        self.pad_token = str(cfg.get("pad_token") or "[PAD]")
+        self.mask_token_id = self._tok.token_to_id(self.mask_token)
+        self.cls_token_id = self._tok.token_to_id(self.cls_token)
+        self.sep_token_id = self._tok.token_to_id(self.sep_token)
+        self.pad_token_id = self._tok.token_to_id(self.pad_token)
+        if self.pad_token_id is None:
+            self.pad_token_id = 0
+
+    def __call__(
+        self,
+        text: str | list[str],
+        *,
+        return_tensors: str | None = None,
+        truncation: bool = True,
+        max_length: int | None = None,
+        padding: bool = False,
+        add_special_tokens: bool = True,
+    ) -> dict[str, Any]:
+        is_batch = isinstance(text, list)
+        texts = text if is_batch else [text]
+        if max_length is not None and truncation:
+            self._tok.enable_truncation(max_length=int(max_length))
+        else:
+            self._tok.no_truncation()
+        if padding and is_batch:
+            self._tok.enable_padding(pad_id=int(self.pad_token_id), pad_token=self.pad_token)
+        else:
+            self._tok.no_padding()
+        encs = self._tok.encode_batch(texts, add_special_tokens=add_special_tokens)
+        ids = [e.ids for e in encs]
+        mask = [e.attention_mask for e in encs]
+        if return_tensors == "np":
+            return {
+                "input_ids": np.asarray(ids, dtype=np.int64),
+                "attention_mask": np.asarray(mask, dtype=np.int64),
+            }
+        if not is_batch:
+            return {"input_ids": ids[0], "attention_mask": mask[0]}
+        return {"input_ids": ids, "attention_mask": mask}
+
+
 class OnnxDecisionPack:
     """Standalone ONNX Runtime CPU decision pack loaded purely from a local directory.
 
     Required files inside ``pack_dir``:
-      - ``model_int8.onnx`` (or explicit ``onnx_filename``)
+      - ``model_int8.onnx`` / ``model_fp16.onnx`` / ``model_fp32.onnx`` (or explicit ``onnx_filename``)
       - ``pack_config.json``
       - ``calibration.json``
       - tokenizer directory or ``tokenizer.json`` (loaded offline)
@@ -61,7 +115,7 @@ class OnnxDecisionPack:
         self,
         pack_dir: str | Path,
         *,
-        onnx_filename: str = "model_int8.onnx",
+        onnx_filename: str | None = None,
         providers: list[str] | None = None,
     ) -> None:
         import onnxruntime as ort
@@ -78,9 +132,20 @@ class OnnxDecisionPack:
         else:
             self.calibration = CalibrationConfig()
 
-        onnx_path = self.pack_dir / onnx_filename
-        if not onnx_path.exists():
-            raise FileNotFoundError(f"Missing ONNX model {onnx_path}")
+        candidates_names: list[str] = []
+        if onnx_filename:
+            candidates_names.append(onnx_filename)
+        else:
+            for key in ("onnx_filename", "winner_filename"):
+                val = self.pack_config.get(key)
+                if isinstance(val, str) and val and val not in candidates_names:
+                    candidates_names.append(val)
+            for fallback in ("model_int8.onnx", "model_fp16.onnx", "model_fp32.onnx"):
+                if fallback not in candidates_names:
+                    candidates_names.append(fallback)
+        onnx_path = next((self.pack_dir / n for n in candidates_names if (self.pack_dir / n).exists()), None)
+        if onnx_path is None:
+            raise FileNotFoundError(f"Missing ONNX model in {self.pack_dir} (tried {candidates_names})")
         self.onnx_path = onnx_path
 
         self.pack_name = str(self.pack_config.get("pack_name", self.pack_dir.name))
@@ -103,10 +168,13 @@ class OnnxDecisionPack:
     def _load_tokenizer(self) -> Any:
         if self.backbone_type == "synthetic":
             return None
-        from transformers import AutoTokenizer
-
         tok_dir = self.pack_dir / "tokenizer"
         target = tok_dir if tok_dir.exists() else self.pack_dir
+        tok_json = target / "tokenizer.json"
+        if tok_json.exists():
+            return _FastJsonTokenizer(tok_json, target / "tokenizer_config.json")
+        from transformers import AutoTokenizer
+
         return AutoTokenizer.from_pretrained(str(target), local_files_only=True)
 
     def _prepare_silma_inputs(self, case: DecisionCase) -> dict[str, np.ndarray]:

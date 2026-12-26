@@ -154,11 +154,89 @@ def _hard_timeout(seconds: int, label: str):
         signal.signal(signal.SIGALRM, prev)
 
 
+def configure_encoder_for_onnx_export(encoder: Any) -> Any:
+    """Disable compile & force eager attention so dynamic seq_len isn't baked into Reshape."""
+    cfg = getattr(encoder, "config", None)
+    if cfg is not None:
+        if hasattr(cfg, "reference_compile"):
+            cfg.reference_compile = False
+        if hasattr(cfg, "_attn_implementation"):
+            cfg._attn_implementation = "eager"
+        if hasattr(cfg, "attn_implementation"):
+            try:
+                cfg.attn_implementation = "eager"
+            except Exception:  # noqa: BLE001
+                pass
+    if hasattr(encoder, "set_attn_implementation"):
+        try:
+            encoder.set_attn_implementation("eager")
+        except Exception:  # noqa: BLE001
+            pass
+    for mod in encoder.modules():
+        if hasattr(mod, "attn_implementation"):
+            try:
+                mod.attn_implementation = "eager"
+            except Exception:  # noqa: BLE001
+                pass
+        if hasattr(mod, "config") and getattr(mod, "config", None) is not None:
+            mcfg = mod.config
+            if hasattr(mcfg, "_attn_implementation"):
+                mcfg._attn_implementation = "eager"
+    return encoder
+
+
+def _fix_mixed_dtype_layernorm_nodes(model: Any) -> Any:
+    """Ensure LayerNormalization inputs share float32 when FP16 conversion leaves mixed types."""
+    import onnx
+    from onnx import TensorProto, helper
+
+    # Only run if graph has LayerNormalization nodes; safe no-op otherwise.
+    ln_nodes = [n for n in model.graph.node if n.op_type == "LayerNormalization"]
+    if not ln_nodes:
+        return model
+
+    # Run fast C++ shape inference first to populate value_info dtypes
+    try:
+        model = onnx.shape_inference.infer_shapes(model)
+    except Exception:  # noqa: BLE001
+        return model
+
+    val_types: dict[str, int] = {}
+    for vi in list(model.graph.input) + list(model.graph.value_info) + list(model.graph.output):
+        if vi.type.tensor_type.HasField("elem_type"):
+            val_types[vi.name] = vi.type.tensor_type.elem_type
+    for init in model.graph.initializer:
+        val_types[init.name] = init.data_type
+
+    new_nodes = []
+    cast_idx = 0
+    for node in model.graph.node:
+        if node.op_type == "LayerNormalization":
+            in_types = {val_types.get(name) for name in node.input if name and name in val_types}
+            if TensorProto.FLOAT in in_types and TensorProto.FLOAT16 in in_types:
+                # Cast any FP16 input of LayerNormalization up to FP32
+                for i, name in enumerate(node.input):
+                    if name and val_types.get(name) == TensorProto.FLOAT16:
+                        cast_name = f"{name}__ln_f32_{cast_idx}"
+                        cast_idx += 1
+                        new_nodes.append(
+                            helper.make_node("Cast", [name], [cast_name], to=TensorProto.FLOAT)
+                        )
+                        node.input[i] = cast_name
+                        val_types[cast_name] = TensorProto.FLOAT
+        new_nodes.append(node)
+
+    del model.graph.node[:]
+    model.graph.node.extend(new_nodes)
+    return model
+
+
 def convert_fp32_to_fp16(fp32_path: str | Path, fp16_path: str | Path) -> Path:
     """Convert ONNX FP32 to FP16 keeping LayerNorm/Softmax/IO in FP32.
 
-    Uses disable_shape_infer=True because onnxconverter_common shape inference
-    can hang indefinitely on dynamic-axis SDPA Transformer graphs.
+    Uses disable_shape_infer=True to avoid onnxconverter_common's slow/hanging
+    Python shape inference loop, followed by a fast C++ dtype fix for
+    LayerNormalization nodes.
     """
     import onnx
     from onnxconverter_common import float16
@@ -171,6 +249,8 @@ def convert_fp32_to_fp16(fp32_path: str | Path, fp16_path: str | Path) -> Path:
         "ReduceMean",
         "Pow",
         "Sqrt",
+        "Div",
+        "Add",
         "Cast",
         "Where",
         "Equal",
@@ -184,6 +264,7 @@ def convert_fp32_to_fp16(fp32_path: str | Path, fp16_path: str | Path) -> Path:
         op_block_list=block,
         disable_shape_infer=True,
     )
+    model_fp16 = _fix_mixed_dtype_layernorm_nodes(model_fp16)
     dst = Path(fp16_path)
     dst.parent.mkdir(parents=True, exist_ok=True)
     onnx.save(model_fp16, str(dst))
