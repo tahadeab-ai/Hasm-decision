@@ -10,6 +10,21 @@ It enforces a strict architectural separation between:
 1. **Semantic judgment** (probabilistic, temperature-scaled decision packs with abstention support), and
 2. **Execution permission** (a deterministic 4-tier risk matrix safety gate where model confidence can never bypass risk tiers).
 
+## Phase 0 Status
+
+The public **v0.0.1** release runs a deterministic, rule-based Arabic baseline. Newer model packs are under internal evaluation and are unavailable in this release.
+
+The public baseline includes the following components.
+- Strict Pydantic v2 data contracts (`src/hasm_decide/contracts.py`) and exported JSON Schemas (`schemas/`).
+- Temperature scaling and abstention policy (`src/hasm_decide/policy/calibration.py`).
+- Deterministic 4-tier risk safety gate (`src/hasm_decide/policy/safety_gate.py`).
+- Reproducible run manifests with SHA-256 dataset hashing and git metadata (`src/hasm_decide/manifest.py`).
+- Pure-NumPy evaluation metrics and JSONL evaluation runner (`eval/`).
+- Deterministic Arabic rule-based baseline pack (`src/hasm_decide/packs/rule_baseline.py`) for dry-run verification.
+- 12 Apache-2.0 Arabic dry-run cases (`data/sample_dryrun.jsonl`) and a CPU-only Kaggle verification notebook (`notebooks/00_kaggle_dryrun.ipynb`).
+
+No pretrained model weights or production evaluation splits are published in Phase 0.
+
 ## Modular Downloadable Packs
 
 | Pack | Hugging Face Repo | Formats | Status |
@@ -20,19 +35,6 @@ It enforces a strict architectural separation between:
 | `cloud` | `null` (verify per backend) | `clef-2-flash-9b`, `nemotron-3.5-decision-8b` | `planned-v0.4` |
 
 See [`registry/model_registry.json`](registry/model_registry.json) for full pack metadata.
-
-## Phase 0 Status
-
-This repository is currently at **Phase 0 (`v0.0.1`)**:
-- Strict Pydantic v2 data contracts (`src/hasm_decide/contracts.py`) and exported JSON Schemas (`schemas/`).
-- Temperature scaling and abstention policy (`src/hasm_decide/policy/calibration.py`).
-- Deterministic 4-tier risk safety gate (`src/hasm_decide/policy/safety_gate.py`).
-- Reproducible run manifests with SHA-256 dataset hashing and git metadata (`src/hasm_decide/manifest.py`).
-- Pure-NumPy evaluation metrics and JSONL evaluation runner (`eval/`).
-- Deterministic Arabic rule-based baseline pack (`src/hasm_decide/packs/rule_baseline.py`) for dry-run verification.
-- 12 Apache-2.0 Arabic dry-run cases (`data/sample_dryrun.jsonl`) and a CPU-only Kaggle verification notebook (`notebooks/00_kaggle_dryrun.ipynb`).
-
-No pretrained model weights or production evaluation splits are published in Phase 0.
 
 ## Quick Start
 
