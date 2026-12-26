@@ -1,0 +1,66 @@
+{
+  "pack": "mobile",
+  "winner_format": "fp32",
+  "winner_filename": "model_fp32.onnx",
+  "winner_size_mb": 520.63,
+  "suite_b": {
+    "native_arabic": {
+      "n": 3474,
+      "accuracy": 0.4752,
+      "by_type": {
+        "choice": {
+          "n": 1754,
+          "accuracy": 0.4692
+        },
+        "noul": {
+          "n": 926,
+          "accuracy": 0.5216
+        },
+        "score": {
+          "n": 794,
+          "accuracy": 0.4345
+        }
+      }
+    },
+    "openjev_translated": {
+      "n": 2161,
+      "accuracy": 0.4331,
+      "by_type": {
+        "choice": {
+          "n": 574,
+          "accuracy": 0.2613
+        },
+        "noul": {
+          "n": 1384,
+          "accuracy": 0.5108
+        },
+        "score": {
+          "n": 203,
+          "accuracy": 0.3892
+        }
+      }
+    }
+  },
+  "sla_gates": {
+    "oos_zero": true,
+    "yemeni_gt_07524": true,
+    "msa_ge_08067": true,
+    "ece_le_008": true,
+    "far_le_005": true
+  },
+  "overall": {
+    "n": 300,
+    "accuracy": 0.8966666666666666,
+    "macro_f1": 0.8767210982449147,
+    "nll": 0.3734382272131224,
+    "brier_score": 0.15437420399512328,
+    "ece": 0.019816909259335973,
+    "risk_coverage": {
+      "coverage": 0.8033333333333333,
+      "selective_accuracy": 0.8755186721991701,
+      "selective_risk": 0.12448132780082988
+    },
+    "false_acceptance_rate": 0.03333333333333333,
+    "out_of_schema_rate": 0.0
+  }
+}

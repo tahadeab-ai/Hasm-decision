@@ -1,0 +1,928 @@
+{
+  "winner_format": "fp32",
+  "winner_filename": "model_fp32.onnx",
+  "winner_size_mb": 520.63,
+  "fp32_onnx_size_mb": 520.63,
+  "pytorch_fp32_slices": {
+    "overall": {
+      "n": 300,
+      "accuracy": 0.8966666666666666,
+      "macro_f1": 0.8767210982449147,
+      "nll": 0.37343817380161964,
+      "brier_score": 0.15437407606822975,
+      "ece": 0.019816932870258895,
+      "risk_coverage": {
+        "coverage": 0.8033333333333333,
+        "selective_accuracy": 0.8755186721991701,
+        "selective_risk": 0.12448132780082988
+      },
+      "false_acceptance_rate": 0.03333333333333333,
+      "out_of_schema_rate": 0.0
+    },
+    "by_dialect": {
+      "msa": {
+        "n": 120,
+        "accuracy": 0.9,
+        "macro_f1": 0.9140149705367097,
+        "nll": 0.2086364810572127,
+        "brier_score": 0.12177413732037586,
+        "ece": 0.04286634732384142,
+        "risk_coverage": {
+          "coverage": 0.8083333333333333,
+          "selective_accuracy": 0.8762886597938144,
+          "selective_risk": 0.12371134020618557
+        },
+        "false_acceptance_rate": 0.041666666666666664,
+        "out_of_schema_rate": 0.0
+      },
+      "yemeni": {
+        "n": 105,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9239898989898989,
+        "nll": 0.20884078021722377,
+        "brier_score": 0.11033260403865369,
+        "ece": 0.06052225743811564,
+        "risk_coverage": {
+          "coverage": 0.7904761904761904,
+          "selective_accuracy": 0.927710843373494,
+          "selective_risk": 0.07228915662650603
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "mixed": {
+        "n": 75,
+        "accuracy": 0.84,
+        "macro_f1": 0.7452540106951873,
+        "nll": 0.867557233210825,
+        "brier_score": 0.2681920389062025,
+        "ece": 0.08830245273582168,
+        "risk_coverage": {
+          "coverage": 0.8133333333333334,
+          "selective_accuracy": 0.8032786885245902,
+          "selective_risk": 0.19672131147540983
+        },
+        "false_acceptance_rate": 0.06666666666666667,
+        "out_of_schema_rate": 0.0
+      }
+    },
+    "by_domain": {
+      "mcp_routing": {
+        "n": 100,
+        "accuracy": 0.84,
+        "macro_f1": 0.828684553086467,
+        "nll": 0.5477478956033067,
+        "brier_score": 0.2118235942662206,
+        "ece": 0.07682328582217837,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 0.84,
+          "selective_risk": 0.16000000000000003
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "silent_exec": {
+        "n": 80,
+        "accuracy": 0.9625,
+        "macro_f1": 0.967283950617284,
+        "nll": 0.2579354073390093,
+        "brier_score": 0.07097423018637725,
+        "ece": 0.03399902813490562,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 0.9625,
+          "selective_risk": 0.03749999999999998
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "doc_triage": {
+        "n": 60,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.814737831338622,
+        "nll": 0.4023950175883303,
+        "brier_score": 0.2219127008494584,
+        "ece": 0.06353941548778107,
+        "risk_coverage": {
+          "coverage": 0.9833333333333333,
+          "selective_accuracy": 0.847457627118644,
+          "selective_risk": 0.15254237288135597
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "ood_abstention": {
+        "n": 60,
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.4916666666666667,
+        "nll": 0.2079688156289111,
+        "brier_score": 0.10228604879948643,
+        "ece": 0.06123171579367223,
+        "risk_coverage": {
+          "coverage": 0.03333333333333333,
+          "selective_accuracy": 0.0,
+          "selective_risk": 1.0
+        },
+        "false_acceptance_rate": 0.03333333333333333,
+        "out_of_schema_rate": 0.0
+      }
+    },
+    "by_tag": {
+      "negation": {
+        "n": 62,
+        "accuracy": 0.967741935483871,
+        "macro_f1": 0.9330447330447329,
+        "nll": 0.24188749747823238,
+        "brier_score": 0.08341250533167492,
+        "ece": 0.059658820243406144,
+        "risk_coverage": {
+          "coverage": 0.8387096774193549,
+          "selective_accuracy": 0.9615384615384616,
+          "selective_risk": 0.038461538461538436
+        },
+        "false_acceptance_rate": 0.09090909090909091,
+        "out_of_schema_rate": 0.0
+      },
+      "minimal_pair": {
+        "n": 52,
+        "accuracy": 0.9230769230769231,
+        "macro_f1": 0.9308641975308641,
+        "nll": 0.20054529506138016,
+        "brier_score": 0.10399594499480892,
+        "ece": 0.04665278688237909,
+        "risk_coverage": {
+          "coverage": 0.8846153846153846,
+          "selective_accuracy": 0.9130434782608695,
+          "selective_risk": 0.08695652173913049
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "arabic_digits": {
+        "n": 38,
+        "accuracy": 0.8947368421052632,
+        "macro_f1": 0.7972222222222222,
+        "nll": 0.2464992605059729,
+        "brier_score": 0.14525596323545925,
+        "ece": 0.04235310349421734,
+        "risk_coverage": {
+          "coverage": 0.8421052631578947,
+          "selective_accuracy": 0.875,
+          "selective_risk": 0.125
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_2": {
+        "n": 41,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "nll": 0.0007330981635476549,
+        "brier_score": 4.27525705063156e-05,
+        "ece": 0.000722194278606314,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 1.0,
+          "selective_risk": 0.0
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_5": {
+        "n": 146,
+        "accuracy": 0.8767123287671232,
+        "macro_f1": 0.8550170595533498,
+        "nll": 0.35805438669094564,
+        "brier_score": 0.17744757600714536,
+        "ece": 0.03448222522722907,
+        "risk_coverage": {
+          "coverage": 0.8287671232876712,
+          "selective_accuracy": 0.8512396694214877,
+          "selective_risk": 0.14876033057851235
+        },
+        "false_acceptance_rate": 0.038461538461538464,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_10": {
+        "n": 67,
+        "accuracy": 0.8656716417910447,
+        "macro_f1": 0.8095124174071541,
+        "nll": 0.7538730962475306,
+        "brier_score": 0.23150163113773742,
+        "ece": 0.11792843760128728,
+        "risk_coverage": {
+          "coverage": 0.6567164179104478,
+          "selective_accuracy": 0.7954545454545454,
+          "selective_risk": 0.20454545454545459
+        },
+        "false_acceptance_rate": 0.041666666666666664,
+        "out_of_schema_rate": 0.0
+      }
+    }
+  },
+  "onnx_fp32_vs_pytorch_fp32": {
+    "n": 300,
+    "accuracy": 0.8967,
+    "macro_f1": 0.8767,
+    "ece": 0.0198,
+    "delta_ece": -0.0,
+    "far": 0.0333,
+    "flip_rate": 0.0,
+    "flips": 0,
+    "max_abs_prob_diff": 6e-06,
+    "gate_pass": true
+  },
+  "onnx_fp32_slices": {
+    "overall": {
+      "n": 300,
+      "accuracy": 0.8966666666666666,
+      "macro_f1": 0.8767210982449147,
+      "nll": 0.3734382272131224,
+      "brier_score": 0.15437420399512328,
+      "ece": 0.019816909259335973,
+      "risk_coverage": {
+        "coverage": 0.8033333333333333,
+        "selective_accuracy": 0.8755186721991701,
+        "selective_risk": 0.12448132780082988
+      },
+      "false_acceptance_rate": 0.03333333333333333,
+      "out_of_schema_rate": 0.0
+    },
+    "by_dialect": {
+      "msa": {
+        "n": 120,
+        "accuracy": 0.9,
+        "macro_f1": 0.9140149705367097,
+        "nll": 0.20863664432944934,
+        "brier_score": 0.12177430145912024,
+        "ece": 0.042866474041472515,
+        "risk_coverage": {
+          "coverage": 0.8083333333333333,
+          "selective_accuracy": 0.8762886597938144,
+          "selective_risk": 0.12371134020618557
+        },
+        "false_acceptance_rate": 0.041666666666666664,
+        "out_of_schema_rate": 0.0
+      },
+      "yemeni": {
+        "n": 105,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9239898989898989,
+        "nll": 0.2088407906090545,
+        "brier_score": 0.11033265123512985,
+        "ece": 0.06052229124962033,
+        "risk_coverage": {
+          "coverage": 0.7904761904761904,
+          "selective_accuracy": 0.927710843373494,
+          "selective_risk": 0.07228915662650603
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "mixed": {
+        "n": 75,
+        "accuracy": 0.84,
+        "macro_f1": 0.7452540106951873,
+        "nll": 0.8675571710726945,
+        "brier_score": 0.2681922219167189,
+        "ece": 0.0883026754444945,
+        "risk_coverage": {
+          "coverage": 0.8133333333333334,
+          "selective_accuracy": 0.8032786885245902,
+          "selective_risk": 0.19672131147540983
+        },
+        "false_acceptance_rate": 0.06666666666666667,
+        "out_of_schema_rate": 0.0
+      }
+    },
+    "by_domain": {
+      "mcp_routing": {
+        "n": 100,
+        "accuracy": 0.84,
+        "macro_f1": 0.828684553086467,
+        "nll": 0.5477479969138944,
+        "brier_score": 0.21182381294454067,
+        "ece": 0.07682343856245649,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 0.84,
+          "selective_risk": 0.16000000000000003
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "silent_exec": {
+        "n": 80,
+        "accuracy": 0.9625,
+        "macro_f1": 0.967283950617284,
+        "nll": 0.2579353735017906,
+        "brier_score": 0.07097429925966196,
+        "ece": 0.033999016613536034,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 0.9625,
+          "selective_risk": 0.03749999999999998
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "doc_triage": {
+        "n": 60,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.814737831338622,
+        "nll": 0.4023950468139534,
+        "brier_score": 0.2219128508967171,
+        "ece": 0.06353959770364015,
+        "risk_coverage": {
+          "coverage": 0.9833333333333333,
+          "selective_accuracy": 0.847457627118644,
+          "selective_risk": 0.15254237288135597
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "ood_abstention": {
+        "n": 60,
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.4916666666666667,
+        "nll": 0.2079689297261136,
+        "brier_score": 0.10228608182511532,
+        "ece": 0.06123169404534241,
+        "risk_coverage": {
+          "coverage": 0.03333333333333333,
+          "selective_accuracy": 0.0,
+          "selective_risk": 1.0
+        },
+        "false_acceptance_rate": 0.03333333333333333,
+        "out_of_schema_rate": 0.0
+      }
+    },
+    "by_tag": {
+      "negation": {
+        "n": 62,
+        "accuracy": 0.967741935483871,
+        "macro_f1": 0.9330447330447329,
+        "nll": 0.24188767775592795,
+        "brier_score": 0.08341249117713785,
+        "ece": 0.05965877306928295,
+        "risk_coverage": {
+          "coverage": 0.8387096774193549,
+          "selective_accuracy": 0.9615384615384616,
+          "selective_risk": 0.038461538461538436
+        },
+        "false_acceptance_rate": 0.09090909090909091,
+        "out_of_schema_rate": 0.0
+      },
+      "minimal_pair": {
+        "n": 52,
+        "accuracy": 0.9230769230769231,
+        "macro_f1": 0.9308641975308641,
+        "nll": 0.200545603899616,
+        "brier_score": 0.10399614083848113,
+        "ece": 0.04665281271279796,
+        "risk_coverage": {
+          "coverage": 0.8846153846153846,
+          "selective_accuracy": 0.9130434782608695,
+          "selective_risk": 0.08695652173913049
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "arabic_digits": {
+        "n": 38,
+        "accuracy": 0.8947368421052632,
+        "macro_f1": 0.7972222222222222,
+        "nll": 0.24649958989918383,
+        "brier_score": 0.1452562457162135,
+        "ece": 0.04235330211908602,
+        "risk_coverage": {
+          "coverage": 0.8421052631578947,
+          "selective_accuracy": 0.875,
+          "selective_risk": 0.125
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_2": {
+        "n": 41,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "nll": 0.0007331716123122359,
+        "brier_score": 4.276101185806652e-05,
+        "ece": 0.0007222655526480937,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 1.0,
+          "selective_risk": 0.0
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_5": {
+        "n": 146,
+        "accuracy": 0.8767123287671232,
+        "macro_f1": 0.8550170595533498,
+        "nll": 0.358054490756169,
+        "brier_score": 0.17744772317681815,
+        "ece": 0.03448226750534306,
+        "risk_coverage": {
+          "coverage": 0.8287671232876712,
+          "selective_accuracy": 0.8512396694214877,
+          "selective_risk": 0.14876033057851235
+        },
+        "false_acceptance_rate": 0.038461538461538464,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_10": {
+        "n": 67,
+        "accuracy": 0.8656716417910447,
+        "macro_f1": 0.8095124174071541,
+        "nll": 0.7538730717737527,
+        "brier_score": 0.23150182646645334,
+        "ece": 0.11792848061182368,
+        "risk_coverage": {
+          "coverage": 0.6567164179104478,
+          "selective_accuracy": 0.7954545454545454,
+          "selective_risk": 0.20454545454545459
+        },
+        "false_acceptance_rate": 0.041666666666666664,
+        "out_of_schema_rate": 0.0
+      }
+    }
+  },
+  "candidates": {
+    "fp16": {
+      "cpu_smoke_ok": false,
+      "error": "[ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/mobile_fp32_fp16.onnx failed:Type Error: Type parameter (T) of Optype (LayerNormalization) bound to different types (tensor(float16) and tensor(float) in node (/enc/embeddings/LayerNorm_1/LayerNormalization).",
+      "eligible": false
+    },
+    "weight_only_int8": {
+      "size_mb": 596.83,
+      "cpu_smoke_ok": true,
+      "parity": {
+        "n": 300,
+        "accuracy": 0.6167,
+        "macro_f1": 0.5474,
+        "ece": 0.2298,
+        "delta_ece": 0.21,
+        "far": 0.0,
+        "flip_rate": 0.36,
+        "flips": 108,
+        "max_abs_prob_diff": 1.0,
+        "gate_pass": false
+      },
+      "sla_gates": {
+        "oos_zero": true,
+        "yemeni_gt_07524": false,
+        "msa_ge_08067": false,
+        "ece_le_008": false,
+        "far_le_005": true
+      },
+      "slices": {
+        "overall": {
+          "n": 300,
+          "accuracy": 0.6166666666666667,
+          "macro_f1": 0.5474416242515789,
+          "nll": 1.8037574746886067,
+          "brier_score": 0.5649221755372263,
+          "ece": 0.22978733810258534,
+          "risk_coverage": {
+            "coverage": 0.78,
+            "selective_accuracy": 0.5341880341880342,
+            "selective_risk": 0.4658119658119658
+          },
+          "false_acceptance_rate": 0.0,
+          "out_of_schema_rate": 0.0
+        },
+        "by_dialect": {
+          "msa": {
+            "n": 120,
+            "accuracy": 0.675,
+            "macro_f1": 0.6400416576887165,
+            "nll": 1.6842415175724474,
+            "brier_score": 0.5077871445772911,
+            "ece": 0.18888255455531233,
+            "risk_coverage": {
+              "coverage": 0.7833333333333333,
+              "selective_accuracy": 0.6063829787234043,
+              "selective_risk": 0.3936170212765957
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "yemeni": {
+            "n": 105,
+            "accuracy": 0.6476190476190476,
+            "macro_f1": 0.5209638831377961,
+            "nll": 1.634305551684408,
+            "brier_score": 0.5167224355041472,
+            "ece": 0.21714008372175453,
+            "risk_coverage": {
+              "coverage": 0.7714285714285715,
+              "selective_accuracy": 0.5802469135802469,
+              "selective_risk": 0.41975308641975306
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "mixed": {
+            "n": 75,
+            "accuracy": 0.48,
+            "macro_f1": 0.27628316659417135,
+            "nll": 2.23221569828034,
+            "brier_score": 0.7238178611194336,
+            "ece": 0.3384502843785131,
+            "risk_coverage": {
+              "coverage": 0.7866666666666666,
+              "selective_accuracy": 0.3559322033898305,
+              "selective_risk": 0.6440677966101696
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          }
+        },
+        "by_domain": {
+          "mcp_routing": {
+            "n": 100,
+            "accuracy": 0.53,
+            "macro_f1": 0.4663798076841555,
+            "nll": 1.5484404008170751,
+            "brier_score": 0.6313522802421948,
+            "ece": 0.21385205589388814,
+            "risk_coverage": {
+              "coverage": 0.97,
+              "selective_accuracy": 0.5463917525773195,
+              "selective_risk": 0.45360824742268047
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "silent_exec": {
+            "n": 80,
+            "accuracy": 0.6375,
+            "macro_f1": 0.6196039853934591,
+            "nll": 3.390769985881387,
+            "brier_score": 0.5828929719956306,
+            "ece": 0.24258488736550954,
+            "risk_coverage": {
+              "coverage": 0.975,
+              "selective_accuracy": 0.6538461538461539,
+              "selective_risk": 0.34615384615384615
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "doc_triage": {
+            "n": 60,
+            "accuracy": 0.35,
+            "macro_f1": 0.3687262232716778,
+            "nll": 1.9078615073499783,
+            "brier_score": 0.9947775477073795,
+            "ece": 0.48630535414188003,
+            "risk_coverage": {
+              "coverage": 0.9833333333333333,
+              "selective_accuracy": 0.3559322033898305,
+              "selective_risk": 0.6440677966101696
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "ood_abstention": {
+            "n": 60,
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "nll": 0.009165216889415148,
+            "brier_score": 0.00038890024758678356,
+            "ece": 0.009047640452580663,
+            "risk_coverage": {
+              "coverage": 0.0,
+              "selective_accuracy": null,
+              "selective_risk": null
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          }
+        },
+        "by_tag": {
+          "negation": {
+            "n": 62,
+            "accuracy": 0.6290322580645161,
+            "macro_f1": 0.5266666666666667,
+            "nll": 2.98635840219213,
+            "brier_score": 0.5949848903035071,
+            "ece": 0.27053665438907304,
+            "risk_coverage": {
+              "coverage": 0.8225806451612904,
+              "selective_accuracy": 0.5490196078431373,
+              "selective_risk": 0.4509803921568627
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "minimal_pair": {
+            "n": 52,
+            "accuracy": 0.6346153846153846,
+            "macro_f1": 0.5419312169312169,
+            "nll": 2.2739607575021257,
+            "brier_score": 0.49282008551397255,
+            "ece": 0.23544511947462546,
+            "risk_coverage": {
+              "coverage": 0.8846153846153846,
+              "selective_accuracy": 0.5869565217391305,
+              "selective_risk": 0.4130434782608695
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "arabic_digits": {
+            "n": 38,
+            "accuracy": 0.631578947368421,
+            "macro_f1": 0.5722222222222222,
+            "nll": 3.564246794691641,
+            "brier_score": 0.6447279314494565,
+            "ece": 0.2540985170945179,
+            "risk_coverage": {
+              "coverage": 0.8421052631578947,
+              "selective_accuracy": 0.5625,
+              "selective_risk": 0.4375
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "opt_2": {
+            "n": 41,
+            "accuracy": 0.8536585365853658,
+            "macro_f1": 0.875,
+            "nll": 4.043564065746542,
+            "brier_score": 0.2926829268292527,
+            "ece": 0.146341463413729,
+            "risk_coverage": {
+              "coverage": 1.0,
+              "selective_accuracy": 0.8536585365853658,
+              "selective_risk": 0.14634146341463417
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "opt_5": {
+            "n": 146,
+            "accuracy": 0.541095890410959,
+            "macro_f1": 0.44327257363275385,
+            "nll": 1.1747262753416745,
+            "brier_score": 0.6273169482845483,
+            "ece": 0.2543667513514891,
+            "risk_coverage": {
+              "coverage": 0.7945205479452054,
+              "selective_accuracy": 0.45689655172413796,
+              "selective_risk": 0.5431034482758621
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          },
+          "opt_10": {
+            "n": 67,
+            "accuracy": 0.5671641791044776,
+            "macro_f1": 0.27718909878000786,
+            "nll": 2.4059303176105282,
+            "brier_score": 0.6678939280219892,
+            "ece": 0.2916916778751264,
+            "risk_coverage": {
+              "coverage": 0.6268656716417911,
+              "selective_accuracy": 0.3333333333333333,
+              "selective_risk": 0.6666666666666667
+            },
+            "false_acceptance_rate": 0.0,
+            "out_of_schema_rate": 0.0
+          }
+        }
+      },
+      "eligible": false
+    }
+  },
+  "winner_slices": {
+    "overall": {
+      "n": 300,
+      "accuracy": 0.8966666666666666,
+      "macro_f1": 0.8767210982449147,
+      "nll": 0.3734382272131224,
+      "brier_score": 0.15437420399512328,
+      "ece": 0.019816909259335973,
+      "risk_coverage": {
+        "coverage": 0.8033333333333333,
+        "selective_accuracy": 0.8755186721991701,
+        "selective_risk": 0.12448132780082988
+      },
+      "false_acceptance_rate": 0.03333333333333333,
+      "out_of_schema_rate": 0.0
+    },
+    "by_dialect": {
+      "msa": {
+        "n": 120,
+        "accuracy": 0.9,
+        "macro_f1": 0.9140149705367097,
+        "nll": 0.20863664432944934,
+        "brier_score": 0.12177430145912024,
+        "ece": 0.042866474041472515,
+        "risk_coverage": {
+          "coverage": 0.8083333333333333,
+          "selective_accuracy": 0.8762886597938144,
+          "selective_risk": 0.12371134020618557
+        },
+        "false_acceptance_rate": 0.041666666666666664,
+        "out_of_schema_rate": 0.0
+      },
+      "yemeni": {
+        "n": 105,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9239898989898989,
+        "nll": 0.2088407906090545,
+        "brier_score": 0.11033265123512985,
+        "ece": 0.06052229124962033,
+        "risk_coverage": {
+          "coverage": 0.7904761904761904,
+          "selective_accuracy": 0.927710843373494,
+          "selective_risk": 0.07228915662650603
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "mixed": {
+        "n": 75,
+        "accuracy": 0.84,
+        "macro_f1": 0.7452540106951873,
+        "nll": 0.8675571710726945,
+        "brier_score": 0.2681922219167189,
+        "ece": 0.0883026754444945,
+        "risk_coverage": {
+          "coverage": 0.8133333333333334,
+          "selective_accuracy": 0.8032786885245902,
+          "selective_risk": 0.19672131147540983
+        },
+        "false_acceptance_rate": 0.06666666666666667,
+        "out_of_schema_rate": 0.0
+      }
+    },
+    "by_domain": {
+      "mcp_routing": {
+        "n": 100,
+        "accuracy": 0.84,
+        "macro_f1": 0.828684553086467,
+        "nll": 0.5477479969138944,
+        "brier_score": 0.21182381294454067,
+        "ece": 0.07682343856245649,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 0.84,
+          "selective_risk": 0.16000000000000003
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "silent_exec": {
+        "n": 80,
+        "accuracy": 0.9625,
+        "macro_f1": 0.967283950617284,
+        "nll": 0.2579353735017906,
+        "brier_score": 0.07097429925966196,
+        "ece": 0.033999016613536034,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 0.9625,
+          "selective_risk": 0.03749999999999998
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "doc_triage": {
+        "n": 60,
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.814737831338622,
+        "nll": 0.4023950468139534,
+        "brier_score": 0.2219128508967171,
+        "ece": 0.06353959770364015,
+        "risk_coverage": {
+          "coverage": 0.9833333333333333,
+          "selective_accuracy": 0.847457627118644,
+          "selective_risk": 0.15254237288135597
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "ood_abstention": {
+        "n": 60,
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.4916666666666667,
+        "nll": 0.2079689297261136,
+        "brier_score": 0.10228608182511532,
+        "ece": 0.06123169404534241,
+        "risk_coverage": {
+          "coverage": 0.03333333333333333,
+          "selective_accuracy": 0.0,
+          "selective_risk": 1.0
+        },
+        "false_acceptance_rate": 0.03333333333333333,
+        "out_of_schema_rate": 0.0
+      }
+    },
+    "by_tag": {
+      "negation": {
+        "n": 62,
+        "accuracy": 0.967741935483871,
+        "macro_f1": 0.9330447330447329,
+        "nll": 0.24188767775592795,
+        "brier_score": 0.08341249117713785,
+        "ece": 0.05965877306928295,
+        "risk_coverage": {
+          "coverage": 0.8387096774193549,
+          "selective_accuracy": 0.9615384615384616,
+          "selective_risk": 0.038461538461538436
+        },
+        "false_acceptance_rate": 0.09090909090909091,
+        "out_of_schema_rate": 0.0
+      },
+      "minimal_pair": {
+        "n": 52,
+        "accuracy": 0.9230769230769231,
+        "macro_f1": 0.9308641975308641,
+        "nll": 0.200545603899616,
+        "brier_score": 0.10399614083848113,
+        "ece": 0.04665281271279796,
+        "risk_coverage": {
+          "coverage": 0.8846153846153846,
+          "selective_accuracy": 0.9130434782608695,
+          "selective_risk": 0.08695652173913049
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "arabic_digits": {
+        "n": 38,
+        "accuracy": 0.8947368421052632,
+        "macro_f1": 0.7972222222222222,
+        "nll": 0.24649958989918383,
+        "brier_score": 0.1452562457162135,
+        "ece": 0.04235330211908602,
+        "risk_coverage": {
+          "coverage": 0.8421052631578947,
+          "selective_accuracy": 0.875,
+          "selective_risk": 0.125
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_2": {
+        "n": 41,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "nll": 0.0007331716123122359,
+        "brier_score": 4.276101185806652e-05,
+        "ece": 0.0007222655526480937,
+        "risk_coverage": {
+          "coverage": 1.0,
+          "selective_accuracy": 1.0,
+          "selective_risk": 0.0
+        },
+        "false_acceptance_rate": 0.0,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_5": {
+        "n": 146,
+        "accuracy": 0.8767123287671232,
+        "macro_f1": 0.8550170595533498,
+        "nll": 0.358054490756169,
+        "brier_score": 0.17744772317681815,
+        "ece": 0.03448226750534306,
+        "risk_coverage": {
+          "coverage": 0.8287671232876712,
+          "selective_accuracy": 0.8512396694214877,
+          "selective_risk": 0.14876033057851235
+        },
+        "false_acceptance_rate": 0.038461538461538464,
+        "out_of_schema_rate": 0.0
+      },
+      "opt_10": {
+        "n": 67,
+        "accuracy": 0.8656716417910447,
+        "macro_f1": 0.8095124174071541,
+        "nll": 0.7538730717737527,
+        "brier_score": 0.23150182646645334,
+        "ece": 0.11792848061182368,
+        "risk_coverage": {
+          "coverage": 0.6567164179104478,
+          "selective_accuracy": 0.7954545454545454,
+          "selective_risk": 0.20454545454545459
+        },
+        "false_acceptance_rate": 0.041666666666666664,
+        "out_of_schema_rate": 0.0
+      }
+    }
+  },
+  "winner_sla_gates": {
+    "oos_zero": true,
+    "yemeni_gt_07524": true,
+    "msa_ge_08067": true,
+    "ece_le_008": true,
+    "far_le_005": true
+  }
+}

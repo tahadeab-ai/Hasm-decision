@@ -1,0 +1,19 @@
+{
+  "pack_name": "hasm-decide-mobile:v0.3.1",
+  "schema_version": "1.0.0",
+  "backbone_type": "silma",
+  "encoder_id": "silma-ai/silma-embedding-matryoshka-v0.1",
+  "winner_format": "fp32",
+  "onnx_filename": "model_fp32.onnx",
+  "max_length": 256,
+  "cand_max_length": 96,
+  "input_names": [
+    "state_input_ids",
+    "state_attention_mask",
+    "cand_input_ids",
+    "cand_attention_mask"
+  ],
+  "output_names": [
+    "logits"
+  ]
+}
