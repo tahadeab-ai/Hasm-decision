@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import signal
+import time
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable
 
@@ -132,8 +135,31 @@ def compute_parity_metrics(
     }
 
 
+@contextmanager
+def _hard_timeout(seconds: int, label: str):
+    """Enforce a POSIX SIGALRM timeout (no-op on Windows)."""
+    if not hasattr(signal, "SIGALRM"):
+        yield
+        return
+
+    def _handler(_signum: int, _frame: Any) -> None:
+        raise TimeoutError(f"{label} exceeded {seconds}s timeout")
+
+    prev = signal.signal(signal.SIGALRM, _handler)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prev)
+
+
 def convert_fp32_to_fp16(fp32_path: str | Path, fp16_path: str | Path) -> Path:
-    """Convert ONNX FP32 to FP16 keeping LayerNorm/Softmax/IO in FP32."""
+    """Convert ONNX FP32 to FP16 keeping LayerNorm/Softmax/IO in FP32.
+
+    Uses disable_shape_infer=True because onnxconverter_common shape inference
+    can hang indefinitely on dynamic-axis SDPA Transformer graphs.
+    """
     import onnx
     from onnxconverter_common import float16
 
@@ -152,20 +178,12 @@ def convert_fp32_to_fp16(fp32_path: str | Path, fp16_path: str | Path) -> Path:
         "TopK",
         "ArgMax",
     ]
-    try:
-        model_fp16 = float16.convert_float_to_float16(
-            model,
-            keep_io_types=True,
-            op_block_list=block,
-            disable_shape_infer=False,
-        )
-    except Exception:
-        model_fp16 = float16.convert_float_to_float16(
-            model,
-            keep_io_types=True,
-            op_block_list=block,
-            disable_shape_infer=True,
-        )
+    model_fp16 = float16.convert_float_to_float16(
+        model,
+        keep_io_types=True,
+        op_block_list=block,
+        disable_shape_infer=True,
+    )
     dst = Path(fp16_path)
     dst.parent.mkdir(parents=True, exist_ok=True)
     onnx.save(model_fp16, str(dst))
@@ -260,8 +278,14 @@ def export_compact_onnx_ladder(
     ]
 
     for cname, cpath, build_fn in builders:
+        t0 = time.time()
+        print(f"[ladder] Building candidate={cname} ...", flush=True)
         try:
-            build_fn(fp32_path, cpath)
+            with _hard_timeout(120, f"convert:{cname}"):
+                build_fn(fp32_path, cpath)
+            size_mb = round(cpath.stat().st_size / (1024**2), 2)
+            print(f"[ladder] Built {cname} ({size_mb} MB) in {time.time() - t0:.1f}s. Evaluating...", flush=True)
+            t1 = time.time()
             lgs = run_onnx_logits_fn(cpath)
             par = compute_parity_metrics(
                 cases,
@@ -274,8 +298,13 @@ def export_compact_onnx_ladder(
             )
             slices, preds = compute_full_slice_metrics(cases, lgs, cal_cfg)
             sla = _check_sla_gates(slices)
-            size_mb = round(cpath.stat().st_size / (1024**2), 2)
             eligible = bool(par["gate_pass"] and all(sla.values()))
+            print(
+                f"[ladder] Evaluated {cname} in {time.time() - t1:.1f}s | "
+                f"Acc={slices['overall']['accuracy']:.4f} ECE={par['ece']:.4f} "
+                f"FAR={par['far']:.4f} flips={par['flips']}/{par['n']} eligible={eligible}",
+                flush=True,
+            )
             candidates_report[cname] = {
                 "size_mb": size_mb,
                 "cpu_smoke_ok": True,
@@ -287,6 +316,7 @@ def export_compact_onnx_ladder(
             }
             cand_paths[cname] = cpath
         except Exception as exc:  # noqa: BLE001
+            print(f"[ladder] Candidate {cname} FAILED after {time.time() - t0:.1f}s: {exc}", flush=True)
             candidates_report[cname] = {
                 "cpu_smoke_ok": False,
                 "error": str(exc),
