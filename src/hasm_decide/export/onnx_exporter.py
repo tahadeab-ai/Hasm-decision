@@ -185,6 +185,46 @@ def configure_encoder_for_onnx_export(encoder: Any) -> Any:
     return encoder
 
 
+def patch_frozen_seq_len_in_onnx(onnx_path: str | Path, dummy_seq_len: int) -> int:
+    """Replace frozen dummy sequence length with -1 in ONNX Reshape shape tensors.
+
+    Only pass a sentinel dummy_seq_len (e.g. 107) that cannot collide with model
+    dimensions like num_heads (12), head_dim (64), or hidden_size (768).
+    Returns the number of Reshape shape tensors patched.
+    """
+    import onnx
+    from onnx import numpy_helper
+
+    p = Path(onnx_path)
+    model = onnx.load(str(p))
+    shape_inputs = {n.input[1] for n in model.graph.node if n.op_type == "Reshape" and len(n.input) >= 2}
+    patched = 0
+
+    for init in model.graph.initializer:
+        if init.name not in shape_inputs:
+            continue
+        arr = numpy_helper.to_array(init).copy()
+        if arr.ndim == 1 and int(dummy_seq_len) in arr.tolist() and -1 not in arr.tolist():
+            arr[arr == int(dummy_seq_len)] = -1
+            init.CopyFrom(numpy_helper.from_array(arr, name=init.name))
+            patched += 1
+
+    for node in model.graph.node:
+        if node.op_type != "Constant" or not node.output or node.output[0] not in shape_inputs:
+            continue
+        for attr in node.attribute:
+            if attr.name == "value" and attr.HasField("t"):
+                arr = numpy_helper.to_array(attr.t).copy()
+                if arr.ndim == 1 and int(dummy_seq_len) in arr.tolist() and -1 not in arr.tolist():
+                    arr[arr == int(dummy_seq_len)] = -1
+                    attr.t.CopyFrom(numpy_helper.from_array(arr))
+                    patched += 1
+
+    if patched > 0:
+        onnx.save(model, str(p))
+    return patched
+
+
 def _fix_mixed_dtype_layernorm_nodes(model: Any) -> Any:
     """Ensure LayerNormalization inputs share float32 when FP16 conversion leaves mixed types."""
     import onnx
