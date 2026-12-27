@@ -102,3 +102,64 @@ def test_fit_calibration_preserves_high_in_domain_coverage() -> None:
             fa += 1
     assert kept == 3  # 100% in-domain coverage preserved
     assert fa == 0    # 0% FAR on separable OOD logits
+
+
+def test_fit_calibration_far_constrained_conservative_margin() -> None:
+    """FAR-constrained fitting enforces cal_ood_far <= max_cal_far with safety margin."""
+    from hasm_decide.policy.calibration import apply_temperature_scaling
+
+    # High-confidence in-domain vs moderate-confidence OOD (where gold OOD is NOT top-1)
+    cal_logits = [
+        {"a": 4.0, "b": 0.0, "c": 0.0, "REVIEW": -2.0},
+        {"a": 0.0, "b": 4.0, "c": 0.0, "REVIEW": -2.0},
+        {"a": 0.0, "b": 0.0, "c": 4.0, "REVIEW": -2.0},
+        {"a": 4.2, "b": -0.2, "c": -0.2, "REVIEW": -2.5},
+        {"a": 1.1, "b": 0.9, "c": 0.2, "REVIEW": -1.0},  # moderate-conf OOD
+        {"a": 0.8, "b": 1.0, "c": 0.3, "REVIEW": -1.0},  # moderate-conf OOD
+    ]
+    cal_cases = [
+        {"gold_id": "a", "is_ood": False, "domain": "doc_triage"},
+        {"gold_id": "b", "is_ood": False, "domain": "msa"},
+        {"gold_id": "c", "is_ood": False, "domain": "mcp_routing"},
+        {"gold_id": "a", "is_ood": False, "domain": "doc_triage"},
+        {"gold_id": "REVIEW", "is_ood": True, "domain": "ood_abstention"},
+        {"gold_id": "REVIEW", "is_ood": True, "domain": "ood_abstention"},
+    ]
+    cfg = fit_calibration_params(
+        cal_logits, cal_cases, target_max_far=0.05, max_cal_far=0.02, min_in_domain_coverage=0.80
+    )
+    kept = 0
+    fa = 0
+    for lg, c in zip(cal_logits, cal_cases):
+        p = apply_temperature_scaling(lg, temperature=cfg.temperature_for_k(len(lg)))
+        sel, abst, _ = apply_k_aware_abstention(p, cfg)
+        if not c["is_ood"] and not abst:
+            kept += 1
+        if c["is_ood"] and not abst and sel not in {"REVIEW", "NO_MATCH"}:
+            fa += 1
+    assert fa == 0
+    assert kept == 4
+    # Conservative tie-breaking raises k_3_5 threshold above the old loosest 0.35 floor
+    assert cfg.threshold_by_k_bucket["k_3_5"] > 0.35
+
+
+def test_calibration_config_mobile_backward_compat(tmp_path: Path) -> None:
+    """Existing mobile calibration.json schema loads cleanly with extra='forbid'."""
+    mobile_json = """{
+  "version": "2.0.0",
+  "temperature": 1.6486,
+  "temp_by_k_bucket": {"k_2": 0.1875, "k_3_5": 2.0582, "k_6_plus": 0.8684},
+  "threshold_by_k_bucket": {"k_2": 0.5, "k_3_5": 0.35, "k_6_plus": 0.25},
+  "min_margin_by_k_bucket": {"k_2": 0.0, "k_3_5": 0.0, "k_6_plus": 0.0},
+  "max_norm_entropy": 0.98,
+  "ood_candidate_threshold": 0.08,
+  "target_max_far": 0.04,
+  "fallback_id": "REVIEW"
+}"""
+    p = tmp_path / "mobile_calibration.json"
+    p.write_text(mobile_json, encoding="utf-8")
+    loaded = CalibrationConfig.load(p)
+    assert loaded.version == "2.0.0"
+    assert loaded.temperature == 1.6486
+    assert loaded.ood_candidate_threshold == 0.08
+    assert loaded.fallback_id == "REVIEW"

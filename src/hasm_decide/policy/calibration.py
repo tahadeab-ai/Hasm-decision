@@ -220,17 +220,21 @@ def fit_calibration_params(
     cal_cases: Sequence[Any],
     *,
     target_max_far: float = 0.05,
+    max_cal_far: float | None = None,
     min_in_domain_coverage: float = 0.80,
 ) -> CalibrationConfig:
-    """Fit K-aware temperature and balanced abstention thresholds on calibration split.
+    """Fit K-aware temperature and FAR-constrained abstention thresholds on calibration split.
 
     Temperatures minimize NLL on in-domain cases plus OOD cases whose gold label
-    is explicitly present in candidates. Threshold search prioritizes
-    ``FAR <= target_max_far`` while protecting in-domain accuracy, coverage, and
-    worst-domain accuracy drop.
+    is explicitly present in candidates. Threshold search maximizes in-domain
+    accuracy/coverage subject to ``cal_ood_far <= max_cal_far`` (defaulting to
+    ``target_max_far``), with conservative tie-breaking that adds a safety margin
+    above OOD calibration scores instead of stopping at the loosest threshold.
     """
     if len(cal_logits_list) != len(cal_cases):
         raise ValueError("cal_logits_list and cal_cases must have the same length")
+
+    effective_max_far = target_max_far if max_cal_far is None else max_cal_far
 
     gold_ids = [
         str(c["gold_id"] if isinstance(c, dict) else c.gold_id) for c in cal_cases
@@ -279,11 +283,11 @@ def fit_calibration_params(
         ) / len(idxs)
 
     best_feasible_cfg: CalibrationConfig | None = None
-    best_feasible_score = (-1e9,)
+    best_feasible_score = (-1e9, -1e9)
     best_fallback_cfg: CalibrationConfig | None = None
-    best_fallback_score = (-1e9, -1e9)  # (-far, balanced_obj)
+    best_fallback_score = (-1e9, -1e9, -1e9)  # (-far, balanced_obj, conservatism)
 
-    thresh_scales = (0.35, 0.45, 0.55, 0.65, 0.75, 0.85)
+    thresh_scales = (0.35, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.85, 0.90)
     margin_vals = (0.0, 0.05, 0.10, 0.15)
     entropy_vals = (0.98, 0.90, 0.82, 0.74)
     ood_vals = (0.08, 0.12, 0.18, 0.25, 0.35)
@@ -335,18 +339,23 @@ def fit_calibration_params(
                         worst_drop = max(worst_drop, base_dom_acc[d] - d_acc)
 
                     balanced = id_acc + 0.5 * id_cov - 0.5 * worst_drop
+                    # Conservative tie-breaker: prefer higher threshold/margin and tighter entropy/OOD caps
+                    # when two candidates achieve the same balanced score under the FAR constraint.
+                    conservatism = base_th + mg + 0.5 * (1.0 - ent) + 0.5 * (1.0 - ood_th)
 
-                    if far <= target_max_far and id_cov >= min_in_domain_coverage:
-                        if (balanced,) > best_feasible_score:
-                            best_feasible_score = (balanced,)
+                    if far <= effective_max_far and id_cov >= min_in_domain_coverage:
+                        cand_key = (round(balanced, 6), round(conservatism, 6))
+                        if cand_key > best_feasible_score:
+                            best_feasible_score = cand_key
                             best_feasible_cfg = cand_cfg
-                    elif far <= target_max_far and best_feasible_cfg is None:
-                        if (balanced,) > best_feasible_score:
-                            best_feasible_score = (balanced,)
+                    elif far <= effective_max_far and best_feasible_cfg is None:
+                        cand_key = (round(balanced, 6), round(conservatism, 6))
+                        if cand_key > best_feasible_score:
+                            best_feasible_score = cand_key
                             best_feasible_cfg = cand_cfg
 
                     if id_cov >= 0.70:
-                        fb_key = (-round(far, 6), round(balanced, 6))
+                        fb_key = (-round(far, 6), round(balanced, 6), round(conservatism, 6))
                         if fb_key > best_fallback_score:
                             best_fallback_score = fb_key
                             best_fallback_cfg = cand_cfg
