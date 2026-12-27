@@ -31,6 +31,11 @@ class _TinyLayaCoreWrap(torch.nn.Module):
             num_hidden_layers=num_layers,
             num_attention_heads=num_heads,
             intermediate_size=hidden_size * 2,
+            pad_token_id=0,
+            bos_token_id=1,
+            eos_token_id=2,
+            cls_token_id=1,
+            sep_token_id=2,
             reference_compile=False,
             attn_implementation="eager",
         )
