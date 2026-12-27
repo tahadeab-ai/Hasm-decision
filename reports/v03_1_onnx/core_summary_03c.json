@@ -1,0 +1,10 @@
+{
+  "phase": "v0.3.1-03c-core",
+  "git_sha": "8944d6ee56b2bcd06ee5815d3bab9f7a7bd8d6f4",
+  "device": "Tesla T4",
+  "vram_gb": 14.56,
+  "hf_token_loaded": true,
+  "preflight_modernbert_dynamic_onnx": "PASS",
+  "hf_revision": null,
+  "elapsed_s": 403.1
+}

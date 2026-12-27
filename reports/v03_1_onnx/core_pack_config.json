@@ -1,0 +1,9 @@
+{
+  "pack_name": "hasm-decide-core:v0.3.1",
+  "schema_version": "1.0.0",
+  "backbone_type": "laya",
+  "max_length": 512,
+  "head_max_len": 256,
+  "onnx_filename": "model_fp32.onnx",
+  "format": "fp32"
+}
