@@ -188,36 +188,74 @@ def configure_encoder_for_onnx_export(encoder: Any) -> Any:
 def patch_frozen_seq_len_in_onnx(onnx_path: str | Path, dummy_seq_len: int) -> int:
     """Replace frozen dummy sequence length with -1 in ONNX Reshape shape tensors.
 
-    Only pass a sentinel dummy_seq_len (e.g. 107) that cannot collide with model
-    dimensions like num_heads (12), head_dim (64), or hidden_size (768).
-    Returns the number of Reshape shape tensors patched.
+    Walks backwards from every Reshape.input[1] through Concat/Unsqueeze/Identity/Cast
+    so both direct shape initializers ([105, 12, 64]) and TorchScript scalar-Concat
+    patterns (Concat(Constant(105), 12, 64)) are patched cleanly.
+    Returns the number of tensors patched.
     """
     import onnx
     from onnx import numpy_helper
 
     p = Path(onnx_path)
     model = onnx.load(str(p))
-    shape_inputs = {n.input[1] for n in model.graph.node if n.op_type == "Reshape" and len(n.input) >= 2}
-    patched = 0
+    producer: dict[str, Any] = {}
+    for node in model.graph.node:
+        for out_name in node.output:
+            if out_name:
+                producer[out_name] = node
 
-    for init in model.graph.initializer:
-        if init.name not in shape_inputs:
+    # BFS backwards from all Reshape shape inputs through shape-building ops
+    passthrough_ops = {"Concat", "Unsqueeze", "Squeeze", "Identity", "Cast"}
+    target_val = int(dummy_seq_len)
+    direct_shapes = {
+        n.input[1] for n in model.graph.node if n.op_type == "Reshape" and len(n.input) >= 2
+    }
+    shape_ancestors = set(direct_shapes)
+    queue = list(direct_shapes)
+    visited = set(direct_shapes)
+    while queue:
+        cur = queue.pop()
+        node = producer.get(cur)
+        if node is None or node.op_type not in passthrough_ops:
             continue
-        arr = numpy_helper.to_array(init).copy()
-        if arr.ndim == 1 and int(dummy_seq_len) in arr.tolist() and -1 not in arr.tolist():
-            arr[arr == int(dummy_seq_len)] = -1
-            init.CopyFrom(numpy_helper.from_array(arr, name=init.name))
+        for inp_name in node.input:
+            if inp_name and inp_name not in visited:
+                visited.add(inp_name)
+                shape_ancestors.add(inp_name)
+                queue.append(inp_name)
+
+    def _patch_array(arr: Any) -> tuple[Any, bool]:
+        import numpy as np
+
+        if not np.issubdtype(arr.dtype, np.integer):
+            return arr, False
+        if arr.ndim == 0 and int(arr.item()) == target_val:
+            return np.array(-1, dtype=arr.dtype), True
+        if arr.ndim == 1 and target_val in arr.tolist() and -1 not in arr.tolist():
+            out = arr.copy()
+            out[out == target_val] = -1
+            return out, True
+        return arr, False
+
+    patched = 0
+    for init in model.graph.initializer:
+        if init.name not in shape_ancestors:
+            continue
+        arr = numpy_helper.to_array(init)
+        new_arr, changed = _patch_array(arr)
+        if changed:
+            init.CopyFrom(numpy_helper.from_array(new_arr, name=init.name))
             patched += 1
 
     for node in model.graph.node:
-        if node.op_type != "Constant" or not node.output or node.output[0] not in shape_inputs:
+        if node.op_type != "Constant" or not node.output or node.output[0] not in shape_ancestors:
             continue
         for attr in node.attribute:
             if attr.name == "value" and attr.HasField("t"):
-                arr = numpy_helper.to_array(attr.t).copy()
-                if arr.ndim == 1 and int(dummy_seq_len) in arr.tolist() and -1 not in arr.tolist():
-                    arr[arr == int(dummy_seq_len)] = -1
-                    attr.t.CopyFrom(numpy_helper.from_array(arr))
+                arr = numpy_helper.to_array(attr.t)
+                new_arr, changed = _patch_array(arr)
+                if changed:
+                    attr.t.CopyFrom(numpy_helper.from_array(new_arr))
                     patched += 1
 
     if patched > 0:

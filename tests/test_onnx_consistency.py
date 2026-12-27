@@ -151,3 +151,34 @@ def test_patch_frozen_seq_len_in_onnx_fixes_reshape(tmp_path) -> None:
         arr = np.zeros((seq, 1, 768), dtype=np.float32)
         out = sess.run(["y"], {"x": arr})[0]
         assert out.shape == (seq, 12, 64)
+
+
+def test_patch_frozen_seq_len_handles_concat_pattern(tmp_path) -> None:
+    import onnx
+    import onnxruntime as ort
+    from onnx import TensorProto, helper, numpy_helper
+
+    from hasm_decide.export.onnx_exporter import patch_frozen_seq_len_in_onnx
+
+    # Simulate TorchScript pattern: Concat(Constant([105]), Constant([12]), Constant([64])) -> Reshape
+    x = helper.make_tensor_value_info("x", TensorProto.FLOAT, ["seq", 1, 768])
+    y = helper.make_tensor_value_info("y", TensorProto.FLOAT, ["seq", 12, 64])
+    c_s = helper.make_node("Constant", [], ["c_s"], value=numpy_helper.from_array(np.array([105], dtype=np.int64)))
+    c_h = helper.make_node("Constant", [], ["c_h"], value=numpy_helper.from_array(np.array([12], dtype=np.int64)))
+    c_d = helper.make_node("Constant", [], ["c_d"], value=numpy_helper.from_array(np.array([64], dtype=np.int64)))
+    cat = helper.make_node("Concat", ["c_s", "c_h", "c_d"], ["cat_shape"], axis=0)
+    reshape = helper.make_node("Reshape", ["x", "cat_shape"], ["y"])
+    graph = helper.make_graph([c_s, c_h, c_d, cat, reshape], "concat_reshape_test", [x], [y])
+    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)])
+    model.ir_version = 9
+    onnx_path = tmp_path / "frozen_concat.onnx"
+    onnx.save(model, str(onnx_path))
+
+    patched = patch_frozen_seq_len_in_onnx(onnx_path, dummy_seq_len=105)
+    assert patched == 1
+
+    sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    for seq in (17, 109, 133):
+        arr = np.zeros((seq, 1, 768), dtype=np.float32)
+        out = sess.run(["y"], {"x": arr})[0]
+        assert out.shape == (seq, 12, 64)
