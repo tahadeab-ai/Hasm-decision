@@ -14,11 +14,18 @@ class PackEntry(BaseModel):
 
     name: str
     hf_repo: Optional[str] = None
+    hf_revision: Optional[str] = None
     license: str
     standalone: bool = True
     formats: list[str] = Field(default_factory=list)
+    onnx_filename: Optional[str] = None
+    onnx_size_mb: Optional[float] = None
+    onnx_sha256: Optional[str] = None
     required_files: list[str] = Field(default_factory=list)
     backends: list[str] = Field(default_factory=list)
+    metrics_suite_a: Optional[dict[str, Any]] = None
+    metrics_suite_b: Optional[dict[str, Any]] = None
+    cpu_bench: Optional[dict[str, Any]] = None
     status: str
 
 
@@ -27,6 +34,9 @@ class ModelRegistry(BaseModel):
 
     registry_version: str
     project: str
+    repository: Optional[str] = None
+    dataset_repo: Optional[str] = None
+    studio_space: Optional[str] = None
     packs: dict[str, PackEntry]
 
 
