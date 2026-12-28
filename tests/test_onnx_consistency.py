@@ -126,8 +126,8 @@ def test_cast_feed_for_session_handles_bool_marker_mask() -> None:
 
 
 def test_patch_frozen_seq_len_in_onnx_fixes_reshape(tmp_path) -> None:
-    import onnx
-    import onnxruntime as ort
+    onnx = pytest.importorskip("onnx")
+    ort = pytest.importorskip("onnxruntime")
     from onnx import TensorProto, helper, numpy_helper
 
     from hasm_decision.export.onnx_exporter import patch_frozen_seq_len_in_onnx
@@ -154,8 +154,8 @@ def test_patch_frozen_seq_len_in_onnx_fixes_reshape(tmp_path) -> None:
 
 
 def test_patch_frozen_seq_len_handles_concat_pattern(tmp_path) -> None:
-    import onnx
-    import onnxruntime as ort
+    onnx = pytest.importorskip("onnx")
+    ort = pytest.importorskip("onnxruntime")
     from onnx import TensorProto, helper, numpy_helper
 
     from hasm_decision.export.onnx_exporter import patch_frozen_seq_len_in_onnx
