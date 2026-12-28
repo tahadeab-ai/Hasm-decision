@@ -404,6 +404,41 @@ def build_parser() -> argparse.ArgumentParser:
     p_studio.add_argument("--port", type=int, default=7860)
     p_studio.set_defaults(func=_cmd_studio)
 
+    def _cmd_doc_triage(args: argparse.Namespace) -> int:
+        from hasm_decision.packs.doc_pack import DocumentState, decide_document
+
+        payload = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
+        doc = DocumentState.model_validate(payload)
+        decide_fn, _, _ = _load_decide_fn(args.pack, args.pack_dir)
+        resp = decide_document(doc, decide_fn=decide_fn)
+        print(json.dumps(resp.model_dump(mode="json"), indent=2, ensure_ascii=False))
+        return 0
+
+    p_doc = subparsers.add_parser(
+        "doc-triage",
+        help="Run Stage 1 pre-OCR + optional Stage 2 post-OCR document triage.",
+    )
+    p_doc.add_argument("--input", required=True, help="Path to DocumentState JSON file.")
+    p_doc.add_argument("--pack", choices=["rule-baseline", "onnx"], default="rule-baseline")
+    p_doc.add_argument("--pack-dir", default=None)
+    p_doc.set_defaults(func=_cmd_doc_triage)
+
+    def _cmd_vision_decide(args: argparse.Namespace) -> int:
+        from hasm_decision.packs.vision_pack import VisionDecisionRequest, decide_vision
+
+        payload = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
+        req = VisionDecisionRequest.model_validate(payload)
+        resp = decide_vision(req)
+        print(json.dumps(resp.model_dump(mode="json"), indent=2, ensure_ascii=False))
+        return 0
+
+    p_vis = subparsers.add_parser(
+        "vision-decide",
+        help="Run vision perception-to-action routing with safety gate.",
+    )
+    p_vis.add_argument("--input", required=True, help="Path to VisionDecisionRequest JSON file.")
+    p_vis.set_defaults(func=_cmd_vision_decide)
+
     return parser
 
 

@@ -1,0 +1,185 @@
+{
+  "$defs": {
+    "CandidateOption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier",
+          "default": 0
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "CandidateOption",
+      "type": "object"
+    },
+    "RiskTier": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "RiskTier",
+      "type": "integer"
+    },
+    "VisionBackend": {
+      "enum": [
+        "ncnn_vulkan",
+        "onnx_cpu",
+        "onnx_gpu",
+        "synthetic"
+      ],
+      "title": "VisionBackend",
+      "type": "string"
+    },
+    "VisionDetection": {
+      "additionalProperties": false,
+      "description": "Normalized object/hazard detection from road, retail, or smart camera backends.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "bbox_xyxy": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bbox Xyxy",
+          "type": "array"
+        },
+        "track_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Track Id"
+        },
+        "severity": {
+          "default": "low",
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "confidence",
+        "bbox_xyxy"
+      ],
+      "title": "VisionDetection",
+      "type": "object"
+    },
+    "VisionObservation": {
+      "additionalProperties": false,
+      "description": "Structured perception frame bundle fed into Hasm-decision.",
+      "properties": {
+        "case_id": {
+          "default": "vis-001",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "scene_domain": {
+          "default": "road_damage",
+          "title": "Scene Domain",
+          "type": "string"
+        },
+        "runtime_backend": {
+          "$ref": "#/$defs/VisionBackend",
+          "default": "synthetic"
+        },
+        "detections": {
+          "items": {
+            "$ref": "#/$defs/VisionDetection"
+          },
+          "title": "Detections",
+          "type": "array"
+        },
+        "low_light": {
+          "default": false,
+          "title": "Low Light",
+          "type": "boolean"
+        },
+        "motion_blur": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Motion Blur",
+          "type": "number"
+        },
+        "multi_image_count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Multi Image Count",
+          "type": "integer"
+        },
+        "complexity_flag": {
+          "default": "NORMAL",
+          "title": "Complexity Flag",
+          "type": "string"
+        },
+        "is_ood": {
+          "default": false,
+          "title": "Is Ood",
+          "type": "boolean"
+        }
+      },
+      "title": "VisionObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Full request combining VisionObservation with optional custom candidates.",
+  "properties": {
+    "observation": {
+      "$ref": "#/$defs/VisionObservation"
+    },
+    "criterion": {
+      "default": "اختر إجراء الاستجابة المناسب للمشهد",
+      "title": "Criterion",
+      "type": "string"
+    },
+    "candidates": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/CandidateOption"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidates"
+    }
+  },
+  "required": [
+    "observation"
+  ],
+  "title": "VisionDecisionRequest",
+  "type": "object"
+}

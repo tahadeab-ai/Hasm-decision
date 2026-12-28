@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "CandidateOption": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier",
+          "default": 0
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "CandidateOption",
+      "type": "object"
+    },
+    "RiskTier": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "RiskTier",
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Pydantic v2 contract for pre-OCR structural triage and optional post-OCR text.",
+  "properties": {
+    "case_id": {
+      "default": "doc-001",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "file_type": {
+      "title": "File Type",
+      "type": "string"
+    },
+    "byte_size": {
+      "minimum": 0,
+      "title": "Byte Size",
+      "type": "integer"
+    },
+    "page_count": {
+      "minimum": 0,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "has_embedded_text": {
+      "default": false,
+      "title": "Has Embedded Text",
+      "type": "boolean"
+    },
+    "embedded_char_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Embedded Char Count",
+      "type": "integer"
+    },
+    "arabic_char_ratio": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Arabic Char Ratio",
+      "type": "number"
+    },
+    "blur_score": {
+      "default": 1.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Blur Score",
+      "type": "number"
+    },
+    "skew_deg": {
+      "default": 0.0,
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Skew Deg",
+      "type": "number"
+    },
+    "is_encrypted": {
+      "default": false,
+      "title": "Is Encrypted",
+      "type": "boolean"
+    },
+    "is_corrupt": {
+      "default": false,
+      "title": "Is Corrupt",
+      "type": "boolean"
+    },
+    "extracted_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extracted Text"
+    },
+    "criterion": {
+      "default": "اختر مسار معالجة المستند أو الإجراء الأنسب",
+      "title": "Criterion",
+      "type": "string"
+    },
+    "candidates": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/CandidateOption"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidates"
+    },
+    "is_ood": {
+      "default": false,
+      "title": "Is Ood",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "file_type",
+    "byte_size",
+    "page_count"
+  ],
+  "title": "DocumentState",
+  "type": "object"
+}

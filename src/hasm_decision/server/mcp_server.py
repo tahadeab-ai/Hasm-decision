@@ -77,3 +77,29 @@ def tool_hasm_check_execution_gate(arguments: dict[str, Any]) -> dict[str, Any]:
         actual_state_version=str(arguments["actual_state_version"]),
     )
     return decision.model_dump(mode="json")
+
+
+def tool_hasm_doc_triage(
+    arguments: dict[str, Any],
+    *,
+    decide_fn: Callable[[DecisionCase], DecisionResponse] = rule_decide,
+) -> dict[str, Any]:
+    """Pure-Python handler for MCP tool `hasm_doc_triage`."""
+    from hasm_decision.packs.doc_pack import DocumentState, decide_document
+
+    doc = DocumentState.model_validate(arguments)
+    resp = decide_document(doc, decide_fn=decide_fn)
+    return resp.model_dump(mode="json")
+
+
+def tool_hasm_vision_decide(
+    arguments: dict[str, Any],
+    *,
+    decide_fn: Callable[[DecisionCase], DecisionResponse] = rule_decide,
+) -> dict[str, Any]:
+    """Pure-Python handler for MCP tool `hasm_vision_decide`."""
+    from hasm_decision.packs.vision_pack import VisionDecisionRequest, decide_vision
+
+    req = VisionDecisionRequest.model_validate(arguments)
+    resp = decide_vision(req, decide_fn=decide_fn)
+    return resp.model_dump(mode="json")

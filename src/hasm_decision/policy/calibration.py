@@ -193,26 +193,31 @@ def _nll_for_temp(
 def _fit_single_temperature(
     logits_list: Sequence[dict[str, float]],
     gold_ids: Sequence[str],
+    *,
+    min_temperature: float = 1.0,
 ) -> float:
-    """Pure-NumPy coarse-to-fine grid search minimizing NLL."""
+    """Pure-NumPy coarse-to-fine grid search minimizing NLL with a lower bound."""
     if not logits_list:
-        return 1.0
-    coarse = np.geomspace(0.25, 5.0, 28)
-    best_t = 1.0
-    best_loss = _nll_for_temp(logits_list, gold_ids, 1.0)
+        return max(1.0, min_temperature)
+    lo = max(0.05, float(min_temperature))
+    coarse = np.geomspace(lo, 5.0, 28)
+    best_t = lo
+    best_loss = _nll_for_temp(logits_list, gold_ids, lo)
     for t in coarse:
-        loss = _nll_for_temp(logits_list, gold_ids, float(t))
+        t_val = max(lo, float(t))
+        loss = _nll_for_temp(logits_list, gold_ids, t_val)
         if loss < best_loss:
             best_loss = loss
-            best_t = float(t)
+            best_t = t_val
 
-    fine = np.linspace(max(0.15, best_t * 0.75), best_t * 1.25, 21)
+    fine = np.linspace(max(lo, best_t * 0.75), best_t * 1.25, 21)
     for t in fine:
-        loss = _nll_for_temp(logits_list, gold_ids, float(t))
+        t_val = max(lo, float(t))
+        loss = _nll_for_temp(logits_list, gold_ids, t_val)
         if loss < best_loss:
             best_loss = loss
-            best_t = float(t)
-    return round(best_t, 4)
+            best_t = t_val
+    return round(max(lo, best_t), 4)
 
 
 def fit_calibration_params(
@@ -222,6 +227,7 @@ def fit_calibration_params(
     target_max_far: float = 0.05,
     max_cal_far: float | None = None,
     min_in_domain_coverage: float = 0.80,
+    min_temperature: float = 1.0,
 ) -> CalibrationConfig:
     """Fit K-aware temperature and FAR-constrained abstention thresholds on calibration split.
 
@@ -255,13 +261,19 @@ def fit_calibration_params(
             temp_logits.append(lg)
             temp_golds.append(g)
 
-    global_temp = _fit_single_temperature(temp_logits or cal_logits_list, temp_golds or gold_ids)
+    global_temp = _fit_single_temperature(
+        temp_logits or cal_logits_list,
+        temp_golds or gold_ids,
+        min_temperature=min_temperature,
+    )
     temp_by_bucket: dict[str, float] = {}
     for bucket in ("k_2", "k_3_5", "k_6_plus"):
         b_logits = [lg for lg in temp_logits if k_bucket(len(lg)) == bucket]
         b_golds = [g for lg, g in zip(temp_logits, temp_golds) if k_bucket(len(lg)) == bucket]
         temp_by_bucket[bucket] = (
-            _fit_single_temperature(b_logits, b_golds) if len(b_logits) >= 8 else global_temp
+            _fit_single_temperature(b_logits, b_golds, min_temperature=min_temperature)
+            if len(b_logits) >= 8
+            else global_temp
         )
 
     scaled_probs: list[dict[str, float]] = [

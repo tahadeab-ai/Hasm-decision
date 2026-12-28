@@ -204,3 +204,50 @@ def test_score_dataset_already_calibrated_matches_direct_abstention() -> None:
     metrics, preds, _ = score_dataset([case], [cal_probs], cfg, already_calibrated=True)
     assert preds == [expected_sel]
     assert metrics["overall"]["accuracy"] == (1.0 if expected_sel == "a" else 0.0)
+
+
+def test_fit_calibration_enforces_min_temperature_floor() -> None:
+    """Even on sharp synthetic k_6_plus logits, temperature never drops below 1.0."""
+    from hasm_decision.policy.calibration import apply_temperature_scaling
+
+    cal_logits: list[dict[str, float]] = []
+    cal_cases: list[dict[str, object]] = []
+    # 10 in-domain k=8 cases with moderate positive margin where T < 1 would lower NLL
+    for i in range(10):
+        lg = {f"opt_{j}": 0.0 for j in range(7)}
+        lg["REVIEW"] = -0.5
+        lg[f"opt_{i % 7}"] = 1.8
+        cal_logits.append(lg)
+        cal_cases.append({"gold_id": f"opt_{i % 7}", "is_ood": False, "domain": "mcp_routing"})
+    # 4 OOD k=8 cases
+    for i in range(4):
+        lg = {f"opt_{j}": 0.2 for j in range(7)}
+        lg["REVIEW"] = 0.0
+        lg[f"opt_{i % 7}"] = 0.9
+        cal_logits.append(lg)
+        cal_cases.append({"gold_id": "REVIEW", "is_ood": True, "domain": "ood_abstention"})
+
+    max_cal_far = 0.05
+    cfg = fit_calibration_params(
+        cal_logits,
+        cal_cases,
+        target_max_far=max_cal_far,
+        max_cal_far=max_cal_far,
+        min_temperature=1.0,
+    )
+    assert cfg.temperature >= 1.0
+    for bucket, temp in cfg.temp_by_k_bucket.items():
+        assert temp >= 1.0, f"bucket {bucket} sharpened below 1.0: {temp}"
+
+    fa = 0
+    ood_total = 0
+    for lg, c in zip(cal_logits, cal_cases):
+        if c["is_ood"]:
+            ood_total += 1
+            p = apply_temperature_scaling(lg, temperature=cfg.temperature_for_k(len(lg)))
+            sel, abst, _ = apply_k_aware_abstention(p, cfg)
+            if not abst and sel not in {"REVIEW", "NO_MATCH"}:
+                fa += 1
+    cal_far = fa / ood_total if ood_total else 0.0
+    assert cal_far <= max_cal_far
+

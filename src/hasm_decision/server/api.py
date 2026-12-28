@@ -123,4 +123,27 @@ def create_app(
                 detail={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}},
             ) from exc
 
+    from hasm_decision.packs.doc_pack import DocumentState, DocTriageResponse, decide_document
+    from hasm_decision.packs.vision_pack import VisionDecisionRequest, decide_vision
+
+    @app.post("/v1/decide/doc", response_model=DocTriageResponse)
+    def decide_doc_endpoint(req: DocumentState) -> DocTriageResponse:
+        try:
+            return decide_document(req, decide_fn=decide_fn)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}},
+            ) from exc
+
+    @app.post("/v1/decide/vision", response_model=DecisionResponse)
+    def decide_vision_endpoint(req: VisionDecisionRequest) -> DecisionResponse:
+        try:
+            return decide_vision(req, decide_fn=decide_fn)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}},
+            ) from exc
+
     return app
