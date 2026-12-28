@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from eval.android_adb_bench.run_adb_bench import check_adb_devices
 from hasm_decision.contracts import (
