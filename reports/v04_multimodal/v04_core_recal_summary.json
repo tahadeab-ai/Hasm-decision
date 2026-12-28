@@ -1,0 +1,25 @@
+{
+  "before": {
+    "msa_accuracy": 0.9,
+    "yemeni_accuracy": 0.8857142857142857,
+    "opt_10_far": 0.4583,
+    "gates_passed": 4,
+    "temperature": 3.4051
+  },
+  "after": {
+    "msa_accuracy": 0.9083333333333333,
+    "yemeni_accuracy": 0.8857142857142857,
+    "opt_10_far": 0.375,
+    "gates_passed": 4,
+    "temperature": 1.2933
+  },
+  "improved_far": true,
+  "new_config": {
+    "version": "2.0.0",
+    "temperature": 1.2933,
+    "max_norm_entropy": 0.74,
+    "ood_candidate_threshold": 0.08,
+    "target_max_far": 0.05,
+    "fallback_id": "REVIEW"
+  }
+}

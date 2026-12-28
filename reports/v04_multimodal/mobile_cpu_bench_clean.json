@@ -1,0 +1,11 @@
+{
+  "pack_name": "hasm-decide-mobile:v0.3.1",
+  "provider": "CPUExecutionProvider",
+  "intra_op_num_threads": 4,
+  "warmup": 5,
+  "n": 50,
+  "p50_ms": 193.9366,
+  "p95_ms": 354.1018,
+  "mean_ms": 220.9166,
+  "peak_rss_mb": 2324.09
+}

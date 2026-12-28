@@ -1,0 +1,11 @@
+{
+  "pack_name": "hasm-decide-core:v0.3.1",
+  "provider": "CPUExecutionProvider",
+  "intra_op_num_threads": 4,
+  "warmup": 5,
+  "n": 50,
+  "p50_ms": 270.4188,
+  "p95_ms": 441.3431,
+  "mean_ms": 296.8552,
+  "peak_rss_mb": 2324.09
+}

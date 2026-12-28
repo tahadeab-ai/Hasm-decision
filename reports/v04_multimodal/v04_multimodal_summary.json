@@ -1,0 +1,16 @@
+{
+  "vision_decoupled_eval": {
+    "dataset_path": "/kaggle/working/Hasm-decision/data/hasm_vision_eval_v04.jsonl",
+    "n_cases": 60,
+    "ood_count": 12,
+    "oracle_decision_accuracy": 1,
+    "noisy_decision_accuracy": 0.4,
+    "perception_induced_error": 0.6,
+    "noisy_abstention_rate": 0.6,
+    "abstention_safety": 0.8,
+    "out_of_schema_rate": 0
+  },
+  "doc_pack_smoke_action": "FAST_TEXT_EXTRACT",
+  "doc_pack_smoke_oos": false,
+  "runtime_seconds": 262.46
+}
