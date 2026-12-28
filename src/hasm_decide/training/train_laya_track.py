@@ -45,14 +45,19 @@ def score_dataset(
     probs_list: list[dict[str, float]],
     cal_cfg: CalibrationConfig | None = None,
     flat_th: float = 0.60,
+    already_calibrated: bool = False,
 ) -> tuple[dict[str, Any], list[str], list[dict[str, Any]]]:
     records, preds, failures = [], [], []
     for c, raw_p in zip(cases, probs_list):
         cids = [o.id for o in c.candidates]
         if cal_cfg is not None:
-            p_use = apply_temperature_scaling(
-                probs_to_logits(raw_p), temperature=cal_cfg.temperature_for_k(len(cids))
-            )
+            if already_calibrated:
+                tot = sum(max(0.0, raw_p.get(cid, 0.0)) for cid in cids) or 1.0
+                p_use = {cid: max(0.0, raw_p.get(cid, 0.0)) / tot for cid in cids}
+            else:
+                p_use = apply_temperature_scaling(
+                    probs_to_logits(raw_p), temperature=cal_cfg.temperature_for_k(len(cids))
+                )
             sel, abst, _ = apply_k_aware_abstention(p_use, cal_cfg)
         else:
             tot = sum(max(0.0, raw_p.get(cid, 0.0)) for cid in cids) or 1.0

@@ -163,3 +163,44 @@ def test_calibration_config_mobile_backward_compat(tmp_path: Path) -> None:
     assert loaded.temperature == 1.6486
     assert loaded.ood_candidate_threshold == 0.08
     assert loaded.fallback_id == "REVIEW"
+
+
+def test_score_dataset_already_calibrated_matches_direct_abstention() -> None:
+    """score_dataset(..., already_calibrated=True) avoids double temperature scaling."""
+    from hasm_decide.contracts import CandidateOption, DecisionCase, StatePayload, TaskType
+    from hasm_decide.policy.calibration import apply_temperature_scaling
+    from hasm_decide.training.train_laya_track import score_dataset
+
+    case = DecisionCase(
+        case_id="cal-001",
+        group_id="g1",
+        task_type=TaskType("choice"),
+        state=StatePayload(state_version="v1", raw_text="اختر الإجراء", normalized_text="اختر الإجراء"),
+        criterion="routing",
+        candidates=[
+            CandidateOption(id="a", label="خيار أ"),
+            CandidateOption(id="b", label="خيار ب"),
+            CandidateOption(id="REVIEW", label="مراجعة"),
+        ],
+        gold_id="a",
+        domain="doc_triage",
+        dialect="msa",
+        is_ood=False,
+        split="test",
+        language="ar",
+        source="unit_test",
+        license="Apache-2.0",
+    )
+    cfg = CalibrationConfig(
+        temperature=3.0,
+        temp_by_k_bucket={"k_2": 1.0, "k_3_5": 3.0, "k_6_plus": 1.0},
+        threshold_by_k_bucket={"k_2": 0.6, "k_3_5": 0.55, "k_6_plus": 0.45},
+        min_margin_by_k_bucket={"k_2": 0.1, "k_3_5": 0.1, "k_6_plus": 0.05},
+        max_norm_entropy=0.80,
+        ood_candidate_threshold=0.20,
+    )
+    cal_probs = apply_temperature_scaling({"a": 4.0, "b": 0.5, "REVIEW": -1.5}, temperature=3.0)
+    expected_sel, _, _ = apply_k_aware_abstention(cal_probs, cfg)
+    metrics, preds, _ = score_dataset([case], [cal_probs], cfg, already_calibrated=True)
+    assert preds == [expected_sel]
+    assert metrics["overall"]["accuracy"] == (1.0 if expected_sel == "a" else 0.0)
