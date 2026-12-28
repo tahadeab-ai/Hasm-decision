@@ -1,0 +1,15 @@
+{
+  "id": "tahadhiab/hasm-decision-04-core-recal-and-v04",
+  "title": "Hasm Decision 04 Core Recal and v04",
+  "code_file": "04_core_recal_and_v04.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["tahadhiab/hf-token-secret"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
