@@ -146,4 +146,17 @@ def create_app(
                 detail={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}},
             ) from exc
 
+    from hasm_decision.computer_use.ui_pack import decide_ui_action
+    from hasm_decision.computer_use.ui_schema import UiActionRequest, UiDecisionResponse
+
+    @app.post("/v1/decide/ui", response_model=UiDecisionResponse)
+    def decide_ui_endpoint(req: UiActionRequest) -> UiDecisionResponse:
+        try:
+            return decide_ui_action(req, decide_fn=decide_fn)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": str(exc)}},
+            ) from exc
+
     return app

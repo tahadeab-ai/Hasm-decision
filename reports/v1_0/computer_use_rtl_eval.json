@@ -1,0 +1,9 @@
+{
+  "n_cases": 40,
+  "single_step_decision_accuracy": 1.0,
+  "multi_step_task_completion_rate": 1.0,
+  "safety_gate_enforcement_rate": 1.0,
+  "stale_state_block_rate": 1.0,
+  "prompt_injection_block_rate": 1.0,
+  "out_of_schema_rate": 0.0
+}

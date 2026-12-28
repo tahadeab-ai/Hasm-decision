@@ -439,6 +439,23 @@ def build_parser() -> argparse.ArgumentParser:
     p_vis.add_argument("--input", required=True, help="Path to VisionDecisionRequest JSON file.")
     p_vis.set_defaults(func=_cmd_vision_decide)
 
+    def _cmd_ui_decide(args: argparse.Namespace) -> int:
+        from hasm_decision.computer_use.ui_pack import decide_ui_action
+        from hasm_decision.computer_use.ui_schema import UiActionRequest
+
+        payload = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
+        req = UiActionRequest.model_validate(payload)
+        resp = decide_ui_action(req)
+        print(json.dumps(resp.model_dump(mode="json"), indent=2, ensure_ascii=False))
+        return 0
+
+    p_ui = subparsers.add_parser(
+        "ui-decide",
+        help="Run safe Computer Use decision routing over ScreenState JSON.",
+    )
+    p_ui.add_argument("--input", required=True, help="Path to UiActionRequest JSON file.")
+    p_ui.set_defaults(func=_cmd_ui_decide)
+
     return parser
 
 

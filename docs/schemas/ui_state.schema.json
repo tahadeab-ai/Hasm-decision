@@ -1,0 +1,176 @@
+{
+  "$defs": {
+    "RiskTier": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "title": "RiskTier",
+      "type": "integer"
+    },
+    "ScreenState": {
+      "additionalProperties": false,
+      "description": "Snapshot of a UI screen with freshness hash and RTL metadata.",
+      "properties": {
+        "screen_id": {
+          "title": "Screen Id",
+          "type": "string"
+        },
+        "platform": {
+          "$ref": "#/$defs/UiPlatform"
+        },
+        "rtl": {
+          "default": true,
+          "title": "Rtl",
+          "type": "boolean"
+        },
+        "screen_hash": {
+          "title": "Screen Hash",
+          "type": "string"
+        },
+        "state_version": {
+          "title": "State Version",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/UiNode"
+          },
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "screen_id",
+        "platform",
+        "screen_hash",
+        "state_version",
+        "nodes"
+      ],
+      "title": "ScreenState",
+      "type": "object"
+    },
+    "UiNode": {
+      "additionalProperties": false,
+      "description": "Normalized UI element across DOM, Windows UIA, and Android AccessibilityNodeInfo.",
+      "properties": {
+        "node_id": {
+          "title": "Node Id",
+          "type": "string"
+        },
+        "role": {
+          "default": "button",
+          "title": "Role",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "bounds_xyxy": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bounds Xyxy",
+          "type": "array"
+        },
+        "clickable": {
+          "default": true,
+          "title": "Clickable",
+          "type": "boolean"
+        },
+        "editable": {
+          "default": false,
+          "title": "Editable",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "risk_tier": {
+          "$ref": "#/$defs/RiskTier",
+          "default": 0
+        },
+        "is_sensitive": {
+          "default": false,
+          "title": "Is Sensitive",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "node_id",
+        "label",
+        "bounds_xyxy"
+      ],
+      "title": "UiNode",
+      "type": "object"
+    },
+    "UiPlatform": {
+      "enum": [
+        "desktop_dom",
+        "windows_uia",
+        "android_accessibility"
+      ],
+      "title": "UiPlatform",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Computer Use decision request binding user intent to a specific screen snapshot.",
+  "properties": {
+    "case_id": {
+      "default": "ui-001",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "user_intent": {
+      "title": "User Intent",
+      "type": "string"
+    },
+    "screen": {
+      "$ref": "#/$defs/ScreenState"
+    },
+    "expected_state_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected State Version"
+    },
+    "expected_screen_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Screen Hash"
+    },
+    "is_ood": {
+      "default": false,
+      "title": "Is Ood",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "user_intent",
+    "screen"
+  ],
+  "title": "UiActionRequest",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+services:
+  hasm-decision:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - HASM_PACK_DIR=/models
+      - HASM_CLOUD_BASE_URL=${HASM_CLOUD_BASE_URL:-}
+      - HASM_CLOUD_API_KEY=${HASM_CLOUD_API_KEY:-}
+      - HASM_CLOUD_MODEL=${HASM_CLOUD_MODEL:-clef-2-flash-9b}
+    volumes:
+      - ./models:/models:ro
+    restart: unless-stopped

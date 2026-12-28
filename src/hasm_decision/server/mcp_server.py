@@ -103,3 +103,17 @@ def tool_hasm_vision_decide(
     req = VisionDecisionRequest.model_validate(arguments)
     resp = decide_vision(req, decide_fn=decide_fn)
     return resp.model_dump(mode="json")
+
+
+def tool_hasm_ui_decide(
+    arguments: dict[str, Any],
+    *,
+    decide_fn: Callable[[DecisionCase], DecisionResponse] | None = None,
+) -> dict[str, Any]:
+    """Pure-Python handler for MCP tool `hasm_ui_decide`."""
+    from hasm_decision.computer_use.ui_pack import decide_ui_action
+    from hasm_decision.computer_use.ui_schema import UiActionRequest
+
+    req = UiActionRequest.model_validate(arguments)
+    resp = decide_ui_action(req, decide_fn=decide_fn)
+    return resp.model_dump(mode="json")
