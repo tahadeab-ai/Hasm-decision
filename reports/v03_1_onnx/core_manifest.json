@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-fbe5b318e497",
+  "timestamp_utc": "2026-12-28T05:27:20.843397+00:00",
+  "git_sha": "uncommitted",
+  "git_dirty": false,
+  "pack_name": "hasm-decide-core:v0.3.1",
+  "hf_repo": "tahadhiab/hasm-decide-core",
+  "hf_revision": null,
+  "dataset_path": "/tmp/Hasm_decide/data/hasm_eval_ar_v01.jsonl",
+  "dataset_sha256": "b77d3952cab00d8161a9130304e3e7433cc07e3f7212cfe9d83f54440f0e7bfe",
+  "split": "test",
+  "num_cases": 300,
+  "python_version": "3.13.16",
+  "packages": {
+    "pydantic": "2.14.1",
+    "numpy": "2.1.3",
+    "pytest": "8.4.2"
+  },
+  "hardware": "cpu (Linux x86_64)",
+  "precision": "fp32",
+  "seed": 102,
+  "calibration": {
+    "temperature": 3.4051,
+    "target_max_far": 0.05,
+    "ood_candidate_threshold": 0.08
+  },
+  "metrics_file": "metrics.json",
+  "onnx_sha256": "461f7513e3f6c9b6494d08b4116c079195f1c93003e0b67fef5a413dc8fa8852",
+  "onnx_size_mb": 1227.87
+}

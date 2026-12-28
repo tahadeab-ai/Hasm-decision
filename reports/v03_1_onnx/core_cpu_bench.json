@@ -1,0 +1,12 @@
+{
+  "model": "hasm-decide-core",
+  "onnx_filename": "model_fp32.onnx",
+  "provider": "CPUExecutionProvider",
+  "intra_op_num_threads": 4,
+  "warmup": 5,
+  "n": 50,
+  "p50_ms": 161.26,
+  "p95_ms": 250.74,
+  "mean_ms": 174.66,
+  "peak_rss_mb": 7173.23
+}

@@ -1,0 +1,169 @@
+{
+  "pack": "core",
+  "winner_format": "fp32",
+  "winner_filename": "model_fp32.onnx",
+  "winner_size_mb": 1227.87,
+  "sha256": "461f7513e3f6c9b6494d08b4116c079195f1c93003e0b67fef5a413dc8fa8852",
+  "flip_count": 0,
+  "max_abs_prob_diff": 4e-06,
+  "calibration_metrics": {
+    "n_total": 150,
+    "n_in_domain": 112,
+    "n_ood": 38,
+    "cal_far": 0.0,
+    "cal_coverage": 1.0,
+    "cal_acc": 0.9821,
+    "temperature": 3.4051,
+    "temp_by_k_bucket": {
+      "k_2": 0.25,
+      "k_3_5": 4.2052,
+      "k_6_plus": 0.1875
+    },
+    "threshold_by_k_bucket": {
+      "k_2": 0.68,
+      "k_3_5": 0.6,
+      "k_6_plus": 0.5
+    },
+    "min_margin_by_k_bucket": {
+      "k_2": 0.15,
+      "k_3_5": 0.12,
+      "k_6_plus": 0.09
+    },
+    "max_norm_entropy": 0.74,
+    "ood_candidate_threshold": 0.08
+  },
+  "suite_b": {
+    "native_arabic": {
+      "n": 3474,
+      "accuracy": 0.5748,
+      "by_type": {
+        "choice": {
+          "n": 1754,
+          "accuracy": 0.5889
+        },
+        "noul": {
+          "n": 926,
+          "accuracy": 0.6037
+        },
+        "score": {
+          "n": 794,
+          "accuracy": 0.5101
+        }
+      }
+    },
+    "openjev_translated": {
+      "n": 2161,
+      "accuracy": 0.46,
+      "by_type": {
+        "choice": {
+          "n": 574,
+          "accuracy": 0.446
+        },
+        "noul": {
+          "n": 1384,
+          "accuracy": 0.4805
+        },
+        "score": {
+          "n": 203,
+          "accuracy": 0.3596
+        }
+      }
+    }
+  },
+  "sla_gates": {
+    "oos_eq_0": true,
+    "yemeni_gt_07524": true,
+    "msa_ge_08067": true,
+    "ece_le_008": true,
+    "far_le_005": false
+  },
+  "overall": {
+    "n": 300,
+    "accuracy": 0.9033333333333333,
+    "macro_f1": 0.914762403100826,
+    "nll": 1.153399544980894,
+    "brier_score": 0.17954867209564232,
+    "ece": 0.06071365118781322,
+    "risk_coverage": {
+      "coverage": 0.8233333333333334,
+      "selective_accuracy": 0.9149797570850202,
+      "selective_risk": 0.08502024291497978
+    },
+    "false_acceptance_rate": 0.25,
+    "out_of_schema_rate": 0.0
+  },
+  "by_domain": {
+    "mcp_routing": {
+      "n": 100,
+      "accuracy": 0.98,
+      "macro_f1": 0.9477211620434127,
+      "nll": 0.04196551777110234,
+      "brier_score": 0.022265381365765877,
+      "ece": 0.02229120429071693,
+      "risk_coverage": {
+        "coverage": 0.99,
+        "selective_accuracy": 0.98989898989899,
+        "selective_risk": 0.010101010101010055
+      },
+      "false_acceptance_rate": 0.0,
+      "out_of_schema_rate": 0.0
+    },
+    "silent_exec": {
+      "n": 80,
+      "accuracy": 0.975,
+      "macro_f1": 0.9236326109391125,
+      "nll": 0.3666595859049735,
+      "brier_score": 0.037405485982037384,
+      "ece": 0.020635673302111295,
+      "risk_coverage": {
+        "coverage": 0.9875,
+        "selective_accuracy": 0.9873417721518988,
+        "selective_risk": 0.012658227848101222
+      },
+      "false_acceptance_rate": 0.0,
+      "out_of_schema_rate": 0.0
+    },
+    "doc_triage": {
+      "n": 60,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.8349333672863085,
+      "nll": 0.3724017186449595,
+      "brier_score": 0.18535004040760245,
+      "ece": 0.0646854945678843,
+      "risk_coverage": {
+        "coverage": 0.9,
+        "selective_accuracy": 0.9259259259259259,
+        "selective_risk": 0.07407407407407407
+      },
+      "false_acceptance_rate": 0.0,
+      "out_of_schema_rate": 0.0
+    },
+    "ood_abstention": {
+      "n": 60,
+      "accuracy": 0.75,
+      "macro_f1": 0.21435050798258345,
+      "nll": 4.83577402876771,
+      "brier_score": 0.6254103698182829,
+      "ece": 0.3106812277281229,
+      "risk_coverage": {
+        "coverage": 0.25,
+        "selective_accuracy": 0.0,
+        "selective_risk": 1.0
+      },
+      "false_acceptance_rate": 0.25,
+      "out_of_schema_rate": 0.0
+    }
+  },
+  "cpu_bench": {
+    "model": "hasm-decide-core",
+    "onnx_filename": "model_fp32.onnx",
+    "provider": "CPUExecutionProvider",
+    "intra_op_num_threads": 4,
+    "warmup": 5,
+    "n": 50,
+    "p50_ms": 161.26,
+    "p95_ms": 250.74,
+    "mean_ms": 174.66,
+    "peak_rss_mb": 7173.23
+  }
+}
