@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hasm_decision"
-version = "0.3.1"
+version = "1.0.0"
 description = "Modular Arabic-first, multimodal, calibrated decision system with strict separation between semantic judgment and execution permissions."
 readme = "README.md"
 license = { text = "Apache-2.0" }
