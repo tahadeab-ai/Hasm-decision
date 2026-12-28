@@ -16,12 +16,12 @@ torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 ort = pytest.importorskip("onnxruntime")
 
-from hasm_decide.export.onnx_exporter import configure_encoder_for_onnx_export  # noqa: E402
-from hasm_decide.packs.core_onnx import cast_feed_for_session  # noqa: E402
+from hasm_decision.export.onnx_exporter import configure_encoder_for_onnx_export  # noqa: E402
+from hasm_decision.packs.core_onnx import cast_feed_for_session  # noqa: E402
 
 
 class _TinyLayaCoreWrap(torch.nn.Module):
-    """Minimal ModernBERT + marker scorer matching hasm-decide-core ONNX signature."""
+    """Minimal ModernBERT + marker scorer matching hasm-decision-core ONNX signature."""
 
     def __init__(self, hidden_size: int = 64, num_layers: int = 2, num_heads: int = 4) -> None:
         super().__init__()

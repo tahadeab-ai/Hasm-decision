@@ -1,4 +1,4 @@
-"""Unified JSONL evaluation runner for Hasm_decide."""
+"""Unified JSONL evaluation runner for Hasm-decision."""
 
 from __future__ import annotations
 
@@ -11,9 +11,9 @@ from typing import Any
 import numpy as np
 
 from eval.metrics import accuracy, compute_slice_metrics, paired_bootstrap_ci
-from hasm_decide.contracts import DecisionCase, DecisionResponse, RunManifest
-from hasm_decide.manifest import build_manifest
-from hasm_decide.packs.rule_baseline import PACK_ID, decide
+from hasm_decision.contracts import DecisionCase, DecisionResponse, RunManifest
+from hasm_decision.manifest import build_manifest
+from hasm_decision.packs.rule_baseline import PACK_ID, decide
 
 
 def load_cases(input_path: str | Path) -> list[DecisionCase]:
@@ -194,7 +194,7 @@ def run_evaluation(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run Hasm_decide evaluation.")
+    parser = argparse.ArgumentParser(description="Run Hasm-decision evaluation.")
     parser.add_argument("--input", required=True, help="Path to JSONL evaluation file.")
     parser.add_argument("--output-dir", required=True, help="Directory for outputs.")
     parser.add_argument("--temperature", type=float, default=1.0)

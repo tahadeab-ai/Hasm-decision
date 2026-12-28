@@ -1,17 +1,17 @@
 {
   "packs": [
     {
-      "name": "hasm-decide-mobile (137M)",
+      "name": "hasm-decision-mobile (137M)",
       "description": "Standalone lightweight Arabic/Yemeni decision pack built on SILMA + LoRA.",
-      "hf_repo": "tahadhiab/hasm-decide-mobile",
+      "hf_repo": "tahadhiab/hasm-decision-mobile",
       "format": "pending-v0.3.1",
       "size_mb": "pending",
       "cpu_p50_ms": "pending"
     },
     {
-      "name": "hasm-decide-core (322M)",
+      "name": "hasm-decision-core (322M)",
       "description": "Standalone high-accuracy Arabic/Yemeni decision pack built on Laya-Arabic + LoRA.",
-      "hf_repo": "tahadhiab/hasm-decide-core",
+      "hf_repo": "tahadhiab/hasm-decision-core",
       "format": "pending-v0.3.1",
       "size_mb": "pending",
       "cpu_p50_ms": "pending"

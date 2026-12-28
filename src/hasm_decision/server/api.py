@@ -1,4 +1,4 @@
-"""FastAPI local inference server for Hasm_decide (optional server extra)."""
+"""FastAPI local inference server for Hasm-decision (optional server extra)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from typing import Any, Callable, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     CandidateOption,
     DecisionCase,
     DecisionResponse,
@@ -16,8 +16,8 @@ from hasm_decide.contracts import (
     TaskType,
     compute_state_version,
 )
-from hasm_decide.packs.rule_baseline import PACK_ID as RULE_PACK_ID
-from hasm_decide.packs.rule_baseline import decide as rule_decide
+from hasm_decision.packs.rule_baseline import PACK_ID as RULE_PACK_ID
+from hasm_decision.packs.rule_baseline import decide as rule_decide
 
 MAX_CANDIDATES = 32
 MAX_TEXT_CHARS = 8192
@@ -102,7 +102,7 @@ def create_app(
     """Create FastAPI application lazily so core package never requires fastapi."""
     from fastapi import FastAPI, HTTPException
 
-    app = FastAPI(title="Hasm_decide Local API", version=SCHEMA_VERSION)
+    app = FastAPI(title="Hasm-decision Local API", version=SCHEMA_VERSION)
 
     @app.get("/health")
     def health() -> dict[str, Any]:

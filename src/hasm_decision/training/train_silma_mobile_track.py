@@ -22,10 +22,10 @@ import numpy as np
 from eval.metrics import accuracy
 from eval.run_eval import load_cases
 from eval.suite_b_parser import load_suite_b_slices
-from hasm_decide.contracts import DecisionCase
-from hasm_decide.policy.calibration import fit_calibration_params
-from hasm_decide.training import assert_token_ids_in_vocab
-from hasm_decide.training.train_laya_track import dev_composite, probs_to_logits, score_dataset
+from hasm_decision.contracts import DecisionCase
+from hasm_decision.policy.calibration import fit_calibration_params
+from hasm_decision.training import assert_token_ids_in_vocab
+from hasm_decision.training.train_laya_track import dev_composite, probs_to_logits, score_dataset
 
 
 def main() -> int:

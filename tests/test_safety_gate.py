@@ -6,9 +6,9 @@ import inspect
 
 import pytest
 
-from hasm_decide.contracts import CandidateOption, PermissionVerdict, RiskTier
-from hasm_decide.policy.calibration import apply_abstention, apply_temperature_scaling
-from hasm_decide.policy.safety_gate import evaluate_permission
+from hasm_decision.contracts import CandidateOption, PermissionVerdict, RiskTier
+from hasm_decision.policy.calibration import apply_abstention, apply_temperature_scaling
+from hasm_decision.policy.safety_gate import evaluate_permission
 
 
 CANDIDATES = [

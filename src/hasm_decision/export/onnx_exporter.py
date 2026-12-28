@@ -12,8 +12,8 @@ from typing import Any, Callable
 import numpy as np
 
 from eval.metrics import accuracy, compute_slice_metrics, ece, false_acceptance_rate, macro_f1
-from hasm_decide.contracts import DecisionCase
-from hasm_decide.policy.calibration import (
+from hasm_decision.contracts import DecisionCase
+from hasm_decision.policy.calibration import (
     CalibrationConfig,
     apply_k_aware_abstention,
     apply_temperature_scaling,

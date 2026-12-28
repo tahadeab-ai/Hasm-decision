@@ -1,4 +1,4 @@
-"""Training utilities for Hasm_decide (executed on Kaggle GPU, never locally)."""
+"""Training utilities for Hasm-decision (executed on Kaggle GPU, never locally)."""
 
 from __future__ import annotations
 

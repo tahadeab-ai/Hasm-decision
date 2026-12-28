@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from hasm_decide.contracts import DecisionCase
+from hasm_decision.contracts import DecisionCase
 
 EXPECTED_TOTAL = 300
 EXPECTED_DOMAINS = {
@@ -174,7 +174,7 @@ def validate_benchmark(path: str | Path) -> dict[str, object]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate Hasm_decide v0.1 300-case benchmark.")
+    parser = argparse.ArgumentParser(description="Validate Hasm-decision v0.1 300-case benchmark.")
     parser.add_argument("input", help="Path to JSONL benchmark file.")
     args = parser.parse_args(argv)
     summary = validate_benchmark(args.input)

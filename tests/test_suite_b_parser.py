@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from eval.suite_b_parser import is_openjev_row, load_suite_b_slices, parse_suite_b_row
-from hasm_decide.contracts import TaskType
+from hasm_decision.contracts import TaskType
 
 
 def test_parse_choice_noul_score_rows() -> None:

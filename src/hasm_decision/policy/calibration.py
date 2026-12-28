@@ -10,7 +10,7 @@ from typing import Any, Optional, Sequence
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
-from hasm_decide.contracts import ABSTENTION_IDS
+from hasm_decision.contracts import ABSTENTION_IDS
 
 
 def k_bucket(num_options: int) -> str:

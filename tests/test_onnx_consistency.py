@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from eval.android_adb_bench.run_adb_bench import check_adb_devices
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     CandidateOption,
     DecisionCase,
     RiskTier,
@@ -13,8 +13,8 @@ from hasm_decide.contracts import (
     StatePayload,
     compute_state_version,
 )
-from hasm_decide.export.onnx_exporter import compute_parity_metrics
-from hasm_decide.policy.calibration import CalibrationConfig
+from hasm_decision.export.onnx_exporter import compute_parity_metrics
+from hasm_decision.policy.calibration import CalibrationConfig
 
 
 def _dummy_cases() -> list[DecisionCase]:
@@ -100,7 +100,7 @@ def test_adb_check_runs_cleanly() -> None:
 
 
 def test_cast_feed_for_session_handles_bool_marker_mask() -> None:
-    from hasm_decide.packs.core_onnx import cast_feed_for_session
+    from hasm_decision.packs.core_onnx import cast_feed_for_session
 
     class _FakeInput:
         def __init__(self, name: str, typ: str) -> None:
@@ -130,7 +130,7 @@ def test_patch_frozen_seq_len_in_onnx_fixes_reshape(tmp_path) -> None:
     import onnxruntime as ort
     from onnx import TensorProto, helper, numpy_helper
 
-    from hasm_decide.export.onnx_exporter import patch_frozen_seq_len_in_onnx
+    from hasm_decision.export.onnx_exporter import patch_frozen_seq_len_in_onnx
 
     # Simulate ModernBERT/RLAgent frozen Reshape: [seq, 1, 768] -> [107, 12, 64]
     x = helper.make_tensor_value_info("x", TensorProto.FLOAT, ["seq", 1, 768])
@@ -158,7 +158,7 @@ def test_patch_frozen_seq_len_handles_concat_pattern(tmp_path) -> None:
     import onnxruntime as ort
     from onnx import TensorProto, helper, numpy_helper
 
-    from hasm_decide.export.onnx_exporter import patch_frozen_seq_len_in_onnx
+    from hasm_decision.export.onnx_exporter import patch_frozen_seq_len_in_onnx
 
     # Simulate TorchScript pattern: Concat(Constant([105]), Constant([12]), Constant([64])) -> Reshape
     x = helper.make_tensor_value_info("x", TensorProto.FLOAT, ["seq", 1, 768])

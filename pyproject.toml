@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hasm_decide"
-version = "0.0.1"
+name = "hasm_decision"
+version = "0.3.1"
 description = "Modular Arabic-first, multimodal, calibrated decision system with strict separation between semantic judgment and execution permissions."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -22,7 +22,8 @@ server = ["fastapi>=0.111", "uvicorn>=0.30"]
 mcp = ["mcp>=1.0"]
 
 [project.scripts]
-hasm-decide = "hasm_decide.cli:main"
+hasm-decision = "hasm_decision.cli:main"
+hasm = "hasm_decision.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from hasm_decide.training import assert_token_ids_in_vocab
+from hasm_decision.training import assert_token_ids_in_vocab
 
 
 def test_assert_token_ids_in_vocab_passes_valid() -> None:

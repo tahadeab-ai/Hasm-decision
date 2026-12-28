@@ -5,12 +5,12 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from hasm_decide.contracts import CandidateOption, RiskTier
-from hasm_decide.server.api import MAX_CANDIDATES, DecideRequest, handle_decide
-from hasm_decide.server.mcp_server import (
+from hasm_decision.contracts import CandidateOption, RiskTier
+from hasm_decision.server.api import MAX_CANDIDATES, DecideRequest, handle_decide
+from hasm_decision.server.mcp_server import (
     MCP_TOOL_DEFINITIONS,
     tool_hasm_check_execution_gate,
-    tool_hasm_decide_route,
+    tool_hasm_decision_route,
 )
 
 
@@ -37,9 +37,9 @@ def test_handle_decide_runs_rule_baseline_cleanly() -> None:
 
 def test_mcp_tools_definitions_and_handlers() -> None:
     names = {t["name"] for t in MCP_TOOL_DEFINITIONS}
-    assert names == {"hasm_decide_route", "hasm_check_execution_gate"}
+    assert names == {"hasm_decision_route", "hasm_check_execution_gate"}
 
-    out = tool_hasm_decide_route(
+    out = tool_hasm_decision_route(
         {
             "case_id": "mcp-t1",
             "raw_text": "لا ترسل الإيميل، اعرض المسودة للمراجعة فقط",

@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 
 from eval.run_eval import load_cases
-from hasm_decide.contracts import PermissionVerdict
-from hasm_decide.packs.rule_baseline import decide
+from hasm_decision.contracts import PermissionVerdict
+from hasm_decision.packs.rule_baseline import decide
 
 SAMPLE = Path(__file__).resolve().parents[1] / "data" / "sample_dryrun.jsonl"
 

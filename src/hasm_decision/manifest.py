@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from hasm_decide.contracts import RunManifest
+from hasm_decision.contracts import RunManifest
 
 
 def compute_file_sha256(path: str | Path) -> str:

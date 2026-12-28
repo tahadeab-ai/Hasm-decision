@@ -11,13 +11,13 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     ABSTENTION_IDS,
     CandidateOption,
     PermissionVerdict,
     RiskTier,
 )
-from hasm_decide.policy.safety_gate import evaluate_permission
+from hasm_decision.policy.safety_gate import evaluate_permission
 
 
 class GateAction(str, Enum):

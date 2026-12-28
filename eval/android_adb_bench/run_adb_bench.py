@@ -1,4 +1,4 @@
-"""Repeatable Android ADB benchmark harness for hasm-decide-mobile (ONNX INT8).
+"""Repeatable Android ADB benchmark harness for hasm-decision-mobile (ONNX INT8).
 
 Never fabricates numbers: exits cleanly with status 'no_device_attached' when
 no authorized Android device is connected via ADB.
@@ -28,8 +28,8 @@ def check_adb_devices() -> tuple[list[str], str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run Android ADB benchmark for hasm-decide-mobile.")
-    parser.add_argument("--pack-dir", default="artifacts/kaggle_03_onnx/v03_out/packs/hasm-decide-mobile")
+    parser = argparse.ArgumentParser(description="Run Android ADB benchmark for hasm-decision-mobile.")
+    parser.add_argument("--pack-dir", default="artifacts/kaggle_03_onnx/v03_out/packs/hasm-decision-mobile")
     parser.add_argument("--output", default="artifacts/android_bench.json")
     parser.add_argument("--serial", default=None)
     args = parser.parse_args(argv)

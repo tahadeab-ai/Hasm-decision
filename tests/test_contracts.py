@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     CandidateOption,
     DecisionCase,
     DecisionResponse,

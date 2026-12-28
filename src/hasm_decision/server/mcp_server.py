@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from hasm_decide.contracts import CandidateOption, DecisionCase, DecisionResponse
-from hasm_decide.integrations.silent_exec_gate import check_silent_exec_gate
-from hasm_decide.packs.rule_baseline import decide as rule_decide
-from hasm_decide.server.api import DecideRequest, handle_decide
+from hasm_decision.contracts import CandidateOption, DecisionCase, DecisionResponse
+from hasm_decision.integrations.silent_exec_gate import check_silent_exec_gate
+from hasm_decision.packs.rule_baseline import decide as rule_decide
+from hasm_decision.server.api import DecideRequest, handle_decide
 
 MCP_TOOL_DEFINITIONS: list[dict[str, Any]] = [
     {
-        "name": "hasm_decide_route",
+        "name": "hasm_decision_route",
         "description": (
             "Run calibrated Arabic-first semantic routing over supplied candidate options. "
             "Returns probabilities, abstention status, and deterministic permission_verdict."
@@ -55,12 +55,12 @@ MCP_TOOL_DEFINITIONS: list[dict[str, Any]] = [
 ]
 
 
-def tool_hasm_decide_route(
+def tool_hasm_decision_route(
     arguments: dict[str, Any],
     *,
     decide_fn: Callable[[DecisionCase], DecisionResponse] = rule_decide,
 ) -> dict[str, Any]:
-    """Pure-Python handler for MCP tool `hasm_decide_route`."""
+    """Pure-Python handler for MCP tool `hasm_decision_route`."""
     req = DecideRequest.model_validate(arguments)
     resp = handle_decide(req, decide_fn=decide_fn)
     return resp.model_dump(mode="json")

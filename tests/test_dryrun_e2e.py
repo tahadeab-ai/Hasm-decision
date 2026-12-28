@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 from eval.run_eval import load_cases, run_evaluation
-from hasm_decide.contracts import DecisionResponse, PermissionVerdict, RunManifest
-from hasm_decide.packs.rule_baseline import decide
-from hasm_decide.registry import load_registry
+from hasm_decision.contracts import DecisionResponse, PermissionVerdict, RunManifest
+from hasm_decision.packs.rule_baseline import decide
+from hasm_decision.registry import load_registry
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,8 +18,8 @@ SAMPLE_PATH = ROOT / "data" / "sample_dryrun.jsonl"
 def test_registry_loads_required_packs() -> None:
     reg = load_registry(ROOT / "registry" / "model_registry.json")
     assert set(reg.packs.keys()) == {"core", "mobile", "doc", "vision", "cloud"}
-    assert reg.packs["core"].hf_repo == "tahadhiab/hasm-decide-core"
-    assert reg.packs["mobile"].hf_repo == "tahadhiab/hasm-decide-mobile"
+    assert reg.packs["core"].hf_repo == "tahadhiab/hasm-decision-core"
+    assert reg.packs["mobile"].hf_repo == "tahadhiab/hasm-decision-mobile"
     assert reg.packs["cloud"].hf_repo is None
 
 

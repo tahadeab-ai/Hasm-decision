@@ -25,15 +25,15 @@ import numpy as np
 from eval.metrics import accuracy, compute_slice_metrics, paired_bootstrap_diff_ci
 from eval.run_eval import load_cases
 from eval.suite_b_parser import load_suite_b_slices
-from hasm_decide.contracts import DecisionCase, TaskType
-from hasm_decide.manifest import build_manifest
-from hasm_decide.policy.calibration import (
+from hasm_decision.contracts import DecisionCase, TaskType
+from hasm_decision.manifest import build_manifest
+from hasm_decision.policy.calibration import (
     CalibrationConfig,
     apply_k_aware_abstention,
     apply_temperature_scaling,
     fit_calibration_params,
 )
-from hasm_decide.training import assert_token_ids_in_vocab
+from hasm_decision.training import assert_token_ids_in_vocab
 
 
 def probs_to_logits(probs: dict[str, float]) -> dict[str, float]:

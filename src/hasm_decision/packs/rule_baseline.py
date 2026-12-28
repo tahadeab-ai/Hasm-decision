@@ -5,15 +5,15 @@ from __future__ import annotations
 import re
 import time
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     ABSTENTION_IDS,
     DecisionCase,
     DecisionResponse,
     RiskTier,
     TimingMs,
 )
-from hasm_decide.policy.calibration import apply_abstention, apply_temperature_scaling
-from hasm_decide.policy.safety_gate import evaluate_permission
+from hasm_decision.policy.calibration import apply_abstention, apply_temperature_scaling
+from hasm_decision.policy.safety_gate import evaluate_permission
 
 PACK_ID = "hasm-rule-baseline:v0.0.1"
 

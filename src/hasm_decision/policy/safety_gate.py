@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     ABSTENTION_IDS,
     CandidateOption,
     PermissionVerdict,

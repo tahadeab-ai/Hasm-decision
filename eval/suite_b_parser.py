@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     CandidateOption,
     DecisionCase,
     SplitType,

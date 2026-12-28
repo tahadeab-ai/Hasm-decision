@@ -1,11 +1,11 @@
-"""Local 3-tab Gradio Studio app for Hasm_decide (optional `gradio` dependency)."""
+"""Local 3-tab Gradio Studio app for Hasm-decision (optional `gradio` dependency)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     CandidateOption,
     DecisionCase,
     RiskTier,
@@ -13,13 +13,13 @@ from hasm_decide.contracts import (
     StatePayload,
     compute_state_version,
 )
-from hasm_decide.integrations.silent_exec_gate import check_silent_exec_gate
-from hasm_decide.packs.rule_baseline import decide as rule_decide
+from hasm_decision.integrations.silent_exec_gate import check_silent_exec_gate
+from hasm_decision.packs.rule_baseline import decide as rule_decide
 
 
 def _load_optional_pack(pack_dir: str | None) -> tuple[Any, str]:
     if pack_dir and Path(pack_dir).exists():
-        from hasm_decide.packs.core_onnx import OnnxDecisionPack
+        from hasm_decision.packs.core_onnx import OnnxDecisionPack
 
         p = OnnxDecisionPack(pack_dir)
         return p.decide, p.pack_name
@@ -81,8 +81,8 @@ def launch_studio(*, mobile_dir: str | None = None, core_dir: str | None = None,
     default_crit = "حدد الإجراء الآمن المطابق لطلب المستخدم مع احترام النفي"
     default_cands = "list_files | اعرض قائمة الملفات فقط | 0\ndelete_files | حذف الملفات نهائيا | 3"
 
-    with gr.Blocks(title="Hasm_decide Studio") as demo:
-        gr.Markdown("# Hasm_decide Local Studio\nArabic/Yemeni calibrated decisions + deterministic `silent-exec` gate.")
+    with gr.Blocks(title="Hasm-decision Studio") as demo:
+        gr.Markdown("# Hasm-decision Local Studio\nArabic/Yemeni calibrated decisions + deterministic `silent-exec` gate.")
         with gr.Tab(f"Mobile ({mob_name})"):
             t1 = gr.Textbox(value=default_text, label="State")
             c1 = gr.Textbox(value=default_crit, label="Criterion")

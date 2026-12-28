@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from hasm_decide.policy.calibration import (
+from hasm_decision.policy.calibration import (
     CalibrationConfig,
     apply_k_aware_abstention,
     fit_calibration_params,
@@ -89,7 +89,7 @@ def test_fit_calibration_preserves_high_in_domain_coverage() -> None:
     cfg = fit_calibration_params(
         cal_logits, cal_cases, target_max_far=0.05, min_in_domain_coverage=0.80
     )
-    from hasm_decide.policy.calibration import apply_temperature_scaling
+    from hasm_decision.policy.calibration import apply_temperature_scaling
 
     kept = 0
     fa = 0
@@ -106,7 +106,7 @@ def test_fit_calibration_preserves_high_in_domain_coverage() -> None:
 
 def test_fit_calibration_far_constrained_conservative_margin() -> None:
     """FAR-constrained fitting enforces cal_ood_far <= max_cal_far with safety margin."""
-    from hasm_decide.policy.calibration import apply_temperature_scaling
+    from hasm_decision.policy.calibration import apply_temperature_scaling
 
     # High-confidence in-domain vs moderate-confidence OOD (where gold OOD is NOT top-1)
     cal_logits = [
@@ -167,9 +167,9 @@ def test_calibration_config_mobile_backward_compat(tmp_path: Path) -> None:
 
 def test_score_dataset_already_calibrated_matches_direct_abstention() -> None:
     """score_dataset(..., already_calibrated=True) avoids double temperature scaling."""
-    from hasm_decide.contracts import CandidateOption, DecisionCase, StatePayload, TaskType
-    from hasm_decide.policy.calibration import apply_temperature_scaling
-    from hasm_decide.training.train_laya_track import score_dataset
+    from hasm_decision.contracts import CandidateOption, DecisionCase, StatePayload, TaskType
+    from hasm_decision.policy.calibration import apply_temperature_scaling
+    from hasm_decision.training.train_laya_track import score_dataset
 
     case = DecisionCase(
         case_id="cal-001",

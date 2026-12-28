@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import inspect
 
-from hasm_decide.contracts import CandidateOption, PermissionVerdict, RiskTier
-from hasm_decide.integrations.silent_exec_gate import GateAction, check_silent_exec_gate
+from hasm_decision.contracts import CandidateOption, PermissionVerdict, RiskTier
+from hasm_decision.integrations.silent_exec_gate import GateAction, check_silent_exec_gate
 
 CANDS = [
     CandidateOption(id="ls", label="عرض الملفات فقط", risk_tier=RiskTier.READ_ONLY),

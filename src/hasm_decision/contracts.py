@@ -1,4 +1,4 @@
-"""Strict Pydantic v2 data contracts for Hasm_decide."""
+"""Strict Pydantic v2 data contracts for Hasm-decision."""
 
 from __future__ import annotations
 

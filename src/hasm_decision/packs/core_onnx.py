@@ -1,4 +1,4 @@
-"""Offline CPU ONNX Runtime decision pack for Hasm_decide (core & mobile)."""
+"""Offline CPU ONNX Runtime decision pack for Hasm-decision (core & mobile)."""
 
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ from typing import Any
 
 import numpy as np
 
-from hasm_decide.contracts import DecisionCase, DecisionResponse, TimingMs
-from hasm_decide.policy.calibration import (
+from hasm_decision.contracts import DecisionCase, DecisionResponse, TimingMs
+from hasm_decision.policy.calibration import (
     CalibrationConfig,
     apply_k_aware_abstention,
     apply_temperature_scaling,
 )
-from hasm_decide.policy.safety_gate import evaluate_permission
+from hasm_decision.policy.safety_gate import evaluate_permission
 
 MAX_CANDIDATES = 32
 MAX_TEXT_CHARS = 8192

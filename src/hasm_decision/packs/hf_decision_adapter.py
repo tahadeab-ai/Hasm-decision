@@ -9,13 +9,13 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from hasm_decide.contracts import DecisionCase, DecisionResponse, TaskType, TimingMs
-from hasm_decide.policy.calibration import (
+from hasm_decision.contracts import DecisionCase, DecisionResponse, TaskType, TimingMs
+from hasm_decision.policy.calibration import (
     CalibrationConfig,
     apply_abstention,
     apply_k_aware_abstention,
 )
-from hasm_decide.policy.safety_gate import evaluate_permission
+from hasm_decision.policy.safety_gate import evaluate_permission
 
 
 def case_to_question_spec(case: DecisionCase) -> dict[str, Any]:

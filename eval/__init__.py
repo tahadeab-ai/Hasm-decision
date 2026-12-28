@@ -1,1 +1,1 @@
-"""Evaluation metrics and runner for Hasm_decide."""
+"""Evaluation metrics and runner for Hasm-decision."""

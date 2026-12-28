@@ -1,4 +1,4 @@
-"""Command-line interface for Hasm_decide (stdlib argparse)."""
+"""Command-line interface for Hasm-decision (stdlib argparse)."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from hasm_decide.contracts import DecisionCase, DecisionResponse, RunManifest
-from hasm_decide.registry import load_registry
+from hasm_decision.contracts import DecisionCase, DecisionResponse, RunManifest
+from hasm_decision.registry import load_registry
 
 
 def _repo_root() -> Path:
@@ -109,12 +109,12 @@ def _load_decide_fn(pack: str, pack_dir: str | None):
     if pack == "onnx":
         if not pack_dir:
             raise ValueError("--pack-dir is required when --pack onnx is selected")
-        from hasm_decide.packs.core_onnx import OnnxDecisionPack
+        from hasm_decision.packs.core_onnx import OnnxDecisionPack
 
         onnx_pack = OnnxDecisionPack(pack_dir)
         return onnx_pack.decide, onnx_pack.pack_name, True
-    from hasm_decide.packs.rule_baseline import PACK_ID as RULE_PACK_ID
-    from hasm_decide.packs.rule_baseline import decide as rule_decide
+    from hasm_decision.packs.rule_baseline import PACK_ID as RULE_PACK_ID
+    from hasm_decision.packs.rule_baseline import decide as rule_decide
 
     return rule_decide, RULE_PACK_ID, False
 
@@ -129,7 +129,7 @@ def _cmd_serve(args: argparse.Namespace) -> int:
         )
         raise SystemExit(1) from exc
 
-    from hasm_decide.server.api import create_app
+    from hasm_decision.server.api import create_app
 
     decide_fn, pack_name, cal_loaded = _load_decide_fn(args.pack, args.pack_dir)
     app = create_app(pack_name=pack_name, calibration_loaded=cal_loaded, decide_fn=decide_fn)
@@ -138,7 +138,7 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 
 
 def _cmd_gate_check(args: argparse.Namespace) -> int:
-    from hasm_decide.integrations.silent_exec_gate import check_silent_exec_gate
+    from hasm_decision.integrations.silent_exec_gate import check_silent_exec_gate
 
     decide_fn, _, _ = _load_decide_fn(args.pack, args.pack_dir)
     payload = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
@@ -164,7 +164,7 @@ def _cmd_gate_check(args: argparse.Namespace) -> int:
 
 
 def _cmd_studio(args: argparse.Namespace) -> int:
-    from hasm_decide.server.studio_app import launch_studio
+    from hasm_decision.server.studio_app import launch_studio
 
     try:
         launch_studio(mobile_dir=args.mobile_dir, core_dir=args.core_dir, port=args.port)
@@ -210,7 +210,7 @@ def _cmd_bench(args: argparse.Namespace) -> int:
 
     from eval.metrics import compute_slice_metrics
     from eval.run_eval import load_cases
-    from hasm_decide.packs.core_onnx import OnnxDecisionPack
+    from hasm_decision.packs.core_onnx import OnnxDecisionPack
 
     pack_dir = Path(args.pack_dir)
     out_dir = Path(args.output_dir)
@@ -307,7 +307,7 @@ def _cmd_bench(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hasm-decide",
-        description="Hasm_decide Phase 0 CLI",
+        description="Hasm-decision Phase 0 CLI",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

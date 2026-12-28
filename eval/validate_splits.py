@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from hasm_decide.contracts import DecisionCase
+from hasm_decision.contracts import DecisionCase
 
 EXPECTED_COUNTS = {"train": 600, "dev": 150, "calibration": 150}
 

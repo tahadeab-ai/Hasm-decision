@@ -1,6 +1,6 @@
-"""Hasm_decide: Arabic-first, multimodal, calibrated decision system."""
+"""Hasm-decision: Arabic-first, multimodal, calibrated decision system."""
 
-from hasm_decide.contracts import (
+from hasm_decision.contracts import (
     ABSTENTION_IDS,
     CandidateOption,
     DecisionCase,
@@ -15,7 +15,7 @@ from hasm_decide.contracts import (
     TimingMs,
     compute_state_version,
 )
-from hasm_decide.packs.rule_baseline import decide
+from hasm_decision.packs.rule_baseline import decide
 
 __version__ = "0.0.1"
 

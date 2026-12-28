@@ -1,44 +1,111 @@
 {
-  "registry_version": "1.1.0",
-  "project": "Hasm_decide",
+  "registry_version": "1.2.0",
+  "project": "Hasm-decision",
+  "repository": "https://github.com/tahadeab-ai/Hasm-decision",
+  "dataset_repo": "tahadhiab/hasm-decision-eval-ar",
+  "studio_space": "tahadhiab/hasm-decision-studio",
   "packs": {
     "core": {
       "name": "core",
-      "hf_repo": "tahadhiab/hasm-decide-core",
+      "hf_repo": "tahadhiab/hasm-decision-core",
+      "hf_revision": "69846918fa9bfd8621cbc2a3d177a0e9edc791fa",
       "license": "Apache-2.0",
       "standalone": true,
       "formats": [
         "onnx-fp32",
         "pytorch-head"
       ],
+      "onnx_filename": "model_fp32.onnx",
+      "onnx_size_mb": 1227.87,
+      "onnx_sha256": "461f7513e3f6c9b6494d08b4116c079195f1c93003e0b67fef5a413dc8fa8852",
       "required_files": [
         "model_fp32.onnx",
         "calibration.json",
         "pack_config.json",
         "manifest.json"
       ],
-      "status": "v0.3.1-parity-verified-upload-pending"
+      "metrics_suite_a": {
+        "n": 300,
+        "accuracy": 0.9033,
+        "macro_f1": 0.9148,
+        "ece": 0.0607,
+        "far": 0.2500,
+        "oos": 0.0000,
+        "coverage": 0.8233,
+        "selective_accuracy": 0.9150,
+        "flip_count": 0,
+        "sla_pass": "4/5"
+      },
+      "metrics_suite_b": {
+        "native_arabic": {
+          "n": 3474,
+          "accuracy": 0.5748,
+          "choice": 0.5889,
+          "noul": 0.6037,
+          "score": 0.5101
+        },
+        "openjev_translated": {
+          "n": 2161,
+          "accuracy": 0.4600,
+          "choice": 0.4460,
+          "noul": 0.4805,
+          "score": 0.3596
+        }
+      },
+      "cpu_bench": {
+        "provider": "CPUExecutionProvider",
+        "threads": 4,
+        "n": 50,
+        "p50_ms": 161.26,
+        "p95_ms": 250.74,
+        "mean_ms": 174.66,
+        "peak_rss_mb_in_process": 7173.23
+      },
+      "status": "v0.3.1-uploaded-4of5-sla"
     },
     "mobile": {
       "name": "mobile",
-      "hf_repo": "tahadhiab/hasm-decide-mobile",
+      "hf_repo": "tahadhiab/hasm-decision-mobile",
+      "hf_revision": "a192f4c91a7e9746271a4c45a5802680bafe0822",
       "license": "Apache-2.0",
       "standalone": true,
       "formats": [
         "onnx-fp32",
         "pytorch-head"
       ],
+      "onnx_filename": "model_fp32.onnx",
+      "onnx_size_mb": 520.63,
       "required_files": [
         "model_fp32.onnx",
         "calibration.json",
         "pack_config.json",
         "manifest.json"
       ],
+      "metrics_suite_a": {
+        "n": 300,
+        "accuracy": 0.8967,
+        "macro_f1": 0.8767,
+        "ece": 0.0198,
+        "far": 0.0333,
+        "oos": 0.0000,
+        "flip_count": 0,
+        "sla_pass": "5/5"
+      },
+      "metrics_suite_b": {
+        "native_arabic": {
+          "n": 3474,
+          "accuracy": 0.4752
+        },
+        "openjev_translated": {
+          "n": 2161,
+          "accuracy": 0.4331
+        }
+      },
       "status": "v0.3.1-verified-5of5-sla"
     },
     "doc": {
       "name": "doc",
-      "hf_repo": "tahadhiab/hasm-decide-doc",
+      "hf_repo": "tahadhiab/hasm-decision-doc",
       "license": "Apache-2.0",
       "standalone": true,
       "formats": [
@@ -54,7 +121,7 @@
     },
     "vision": {
       "name": "vision",
-      "hf_repo": "tahadhiab/hasm-decide-vision",
+      "hf_repo": "tahadhiab/hasm-decision-vision",
       "license": "Apache-2.0",
       "standalone": true,
       "formats": [

@@ -7,7 +7,7 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
-from hasm_decide.contracts import ABSTENTION_IDS
+from hasm_decision.contracts import ABSTENTION_IDS
 
 
 def accuracy(gold_ids: Sequence[str], pred_ids: Sequence[str]) -> float:
