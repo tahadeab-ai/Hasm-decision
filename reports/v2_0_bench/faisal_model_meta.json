@@ -1,0 +1,9 @@
+{
+  "repo_id": "Omartificial-Intelligence-Space/ara-jev-Faisal",
+  "status": "ok",
+  "commit_sha": "38849bdac4b7850c19587f78f5fe16c38adefac1",
+  "license": "cc-by-nc-4.0",
+  "gated": false,
+  "precision": "fp16",
+  "peak_vram_mb": 5368.3
+}
