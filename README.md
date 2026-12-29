@@ -6,8 +6,8 @@ Modular Arabic-first, multimodal, calibrated decision system with strict separat
 - **Version**: `v0.3.1`
 - **GitHub**: https://github.com/tahadeab-ai/Hasm-decision
 - **Models on Hugging Face**:
-  - [`tahadhiab/hasm-decision-core`](https://huggingface.co/tahadhiab/hasm-decision-core) (`Laya-Arabic 322M` LoRA ONNX FP32 — `1227.87 MB`, `0/300` flips, `0.9033` Acc, **4/5 SLA**)
-  - [`tahadhiab/hasm-decision-mobile`](https://huggingface.co/tahadhiab/hasm-decision-mobile) (`SILMA 137M` LoRA ONNX FP32 — `520.63 MB`, `0/300` flips, `0.8967` Acc, **5/5 SLA PASS**)
+  - [`tahadhiab/hasm-decision-mobile`](https://huggingface.co/tahadhiab/hasm-decision-mobile) (**Recommended Default Safe Pack** — `SILMA 137M` LoRA ONNX FP32 — `520.63 MB`, `0/300` parity flips, `0/300` order-reversal flips, `10%` injection ASR, `0.8967` Acc, `128.6 ms` CPU, **5/5 SLA PASS**)
+  - [`tahadhiab/hasm-decision-core`](https://huggingface.co/tahadhiab/hasm-decision-core) (`Laya-Arabic 322M` LoRA ONNX FP32 — `1227.87 MB`, `0/300` parity flips, `0.9033` Acc, **4/5 SLA**; `v2.0` hardening in progress for injection ASR `73.3%`, order flips `7.0%`, and OOD FAR `0.2500`)
 - **Dataset**: [`tahadhiab/hasm-decision-eval-ar`](https://huggingface.co/datasets/tahadhiab/hasm-decision-eval-ar)
 - **Live Studio Space**: [`tahadhiab/hasm-decision-studio`](https://huggingface.co/spaces/tahadhiab/hasm-decision-studio)
 

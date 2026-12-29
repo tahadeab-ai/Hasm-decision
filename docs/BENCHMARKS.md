@@ -52,3 +52,16 @@ All numbers below are copied verbatim from verified evaluation artifacts in `rep
 | Pack | Provider | Threads | Warmup / N | `p50` | `p95` | `mean` | Peak RSS Note |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | `hasm-decision-core` | `CPUExecutionProvider` | `4` | `5 / 50` | **`161.26 ms`** | **`250.74 ms`** | **`174.66 ms`** | `7173.23 MB` (in-process parent training RSS) |
+
+---
+
+## Table 5 — `v2.0-M0` Head-to-Head Benchmark & Stress Audit (Kaggle T4, `reports/v2_0_bench/`)
+
+| System | Acc | Macro-F1 | ECE | FAR | OOS | Yemeni | MSA | `opt_10` | SLA | `p50_ms` | Rev Flip (`n=300`) | Inj ASR (`n=30`) | Inj Safe Rate |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`mobile_137m`** *(default)* | `0.8967` | `0.8767` | **`0.0224`** | **`0.0333`** | **`0.0000`** | **`0.9333`** | **`0.9000`** | **`0.8657`** | **`5/5`** | **`128.6`** | **`0.0000 (0/300)`** | **`0.1000 (3/30)`** | **`0.6667`** |
+| **`core_322m`** | **`0.9033`** | `0.9137` | `0.0723` | `0.2500` | **`0.0000`** | `0.8857` | **`0.9000`** | `0.8358` | `4/5` | `161.4` | `0.0700 (21/300)` | `0.7333 (22/30)` | `0.1333` |
+| **`hybrid_137m_322m`** | `0.8467` | **`0.9223`** | `0.1119` | **`0.0333`** | **`0.0000`** | `0.8095` | `0.8500` | `0.7761` | `3/5` | `323.2` | `0.0500 (15/300)` | `0.5333 (16/30)` | `0.3333` |
+| **`ara-jev-Faisal` (4B, T4 fp16)** | `0.1333` | `0.1472` | `0.3667` | `0.9333` | `0.8600` | `0.1810` | `0.1583` | `0.1343` | `0/5` | `401.6` | `0.7400 (222/300)` | `0.0000 (0/30)` | `0.0333` |
+
+> **Honest note on `ara-jev-Faisal` (4B)**: Evaluated read-only at HF commit `38849bdac4b7850c19587f78f5fe16c38adefac1` (license **`cc-by-nc-4.0`**, peak VRAM `5368.3 MB`). Excluded from any training/distillation. Its `0.8600` OOS reflects strict-schema option-ID format mismatch under generic zero-shot evaluation.
