@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class PackEntry(BaseModel):
@@ -33,11 +33,18 @@ class ModelRegistry(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     registry_version: str
+    default_pack: Optional[str] = None
     project: str
     repository: Optional[str] = None
     dataset_repo: Optional[str] = None
     studio_space: Optional[str] = None
     packs: dict[str, PackEntry]
+
+    @model_validator(mode="after")
+    def validate_default_pack(self) -> ModelRegistry:
+        if self.default_pack is not None and self.default_pack not in self.packs:
+            raise ValueError("default_pack must reference a declared pack")
+        return self
 
 
 def default_registry_path() -> Path:
